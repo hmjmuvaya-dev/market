@@ -1,0 +1,6 @@
+{
+  "name": "MarketingOS",
+  "description": "Platform Intelijen Pemasaran & Keputusan Strategis Berbasis AI dengan 30 Modul Terintegrasi, Simulasi Python Deterministik, dan Tata Kelola Persetujuan Manusia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

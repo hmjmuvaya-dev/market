@@ -1,0 +1,786 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function memberPath(workspaceId, uid) {
+      return /databases/$(database)/documents/workspaces/$(workspaceId)/members/$(uid);
+    }
+
+    function workspacePath(workspaceId) {
+      return /databases/$(database)/documents/workspaces/$(workspaceId);
+    }
+
+    function isMember(workspaceId) {
+      return isVerifiedUser() && exists(memberPath(workspaceId, request.auth.uid));
+    }
+
+    function memberRole(workspaceId) {
+      return get(memberPath(workspaceId, request.auth.uid)).data.role;
+    }
+
+    function isWorkspaceOwner(workspaceId) {
+      return isVerifiedUser() &&
+        exists(workspacePath(workspaceId)) &&
+        get(workspacePath(workspaceId)).data.ownerId == request.auth.uid;
+    }
+
+    function isAdmin(workspaceId) {
+      return isMember(workspaceId) && memberRole(workspaceId) == 'admin';
+    }
+
+    function canApprove(workspaceId) {
+      return isMember(workspaceId) && memberRole(workspaceId) in ['admin', 'strategist'];
+    }
+
+    function canEdit(workspaceId) {
+      return isMember(workspaceId) && memberRole(workspaceId) in ['admin', 'strategist', 'analyst'];
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid == userId && data.uid.size() <= 128 &&
+        data.email is string && data.email.size() <= 200 &&
+        data.displayName is string && data.displayName.size() <= 120 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidWorkspaceRef(data, workspaceId) {
+      return data.keys().hasAll(['workspaceId', 'name', 'industry', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['workspaceId', 'name', 'industry', 'role', 'createdAt']) &&
+        data.workspaceId is string && data.workspaceId == workspaceId && data.workspaceId.size() <= 128 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.industry is string && data.industry.size() <= 120 &&
+        data.role is string && data.role in ['admin', 'strategist', 'analyst', 'viewer'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidWorkspace(data) {
+      return data.keys().hasAll(['name', 'industry', 'ownerId', 'createdAt']) &&
+        data.keys().hasOnly(['name', 'industry', 'ownerId', 'createdAt']) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.industry is string && data.industry.size() >= 1 && data.industry.size() <= 120 &&
+        data.ownerId is string && data.ownerId.size() <= 128 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidMember(data, memberUid) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'addedBy', 'addedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'addedBy', 'addedAt']) &&
+        data.uid is string && data.uid == memberUid && data.uid.size() <= 128 &&
+        data.email is string && data.email.size() <= 200 &&
+        data.displayName is string && data.displayName.size() <= 120 &&
+        data.role is string && data.role in ['admin', 'strategist', 'analyst', 'viewer'] &&
+        data.addedBy is string && data.addedBy.size() <= 128 &&
+        data.addedAt is timestamp;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll(['name', 'description', 'status', 'createdBy', 'createdAt']) &&
+        data.keys().hasOnly(['name', 'description', 'status', 'createdBy', 'createdAt']) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 140 &&
+        data.description is string && data.description.size() <= 1000 &&
+        data.status is string && data.status in ['active', 'planning', 'paused', 'completed'] &&
+        data.createdBy is string && data.createdBy.size() <= 128 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidBusinessContext(data) {
+      return data.keys().hasAll([
+          'companyName', 'industry', 'businessModel', 'stage', 'currency',
+          'valueProposition', 'icpSummary', 'targetGeography', 'productsSummary',
+          'brandTone', 'monthlyMarketingBudget', 'currentMonthlyRevenue',
+          'currentCac', 'currentLtv', 'grossMarginPct', 'monthlyTraffic',
+          'leadToCustomerRatePct', 'projectKnowledgeNotes', 'updatedBy', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'companyName', 'businessName', 'industry', 'businessCategory',
+          'businessDescription', 'businessLocation', 'businessCoverage',
+          'businessModel', 'stage', 'businessSize', 'targetMarket',
+          'businessVision', 'businessMission', 'businessObjectivesSummary',
+          'currency', 'valueProposition', 'icpSummary', 'targetGeography',
+          'productsSummary', 'brandTone', 'monthlyMarketingBudget',
+          'currentMonthlyRevenue', 'sellingPriceAvg', 'productCostAvg',
+          'variableCostMonthly', 'fixedCostMonthly', 'salesTargetMonthly',
+          'currentCac', 'averageOrderValue', 'currentLtv', 'grossMarginPct',
+          'monthlyTraffic', 'leadToCustomerRatePct', 'projectKnowledgeNotes',
+          'updatedBy', 'updatedAt'
+        ]) &&
+        data.companyName is string && data.companyName.size() >= 1 && data.companyName.size() <= 160 &&
+        data.industry is string && data.industry.size() <= 160 &&
+        data.currency is string && data.currency in ['IDR', 'USD'] &&
+        data.monthlyMarketingBudget is number && data.monthlyMarketingBudget >= 0 &&
+        data.currentMonthlyRevenue is number && data.currentMonthlyRevenue >= 0 &&
+        data.updatedBy is string && data.updatedBy.size() <= 128 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidScopedRecord(data) {
+      return data.keys().hasAll(['projectId', 'createdBy', 'createdAt']) &&
+        data.projectId is string && data.projectId.size() >= 1 && data.projectId.size() <= 128 &&
+        data.createdBy is string && data.createdBy.size() <= 128 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidProduct(data) {
+      return isValidScopedRecord(data) &&
+        data.keys().hasAll(['name', 'category', 'sellingPrice', 'productCost', 'grossMarginPct', 'lifecycleStage']) &&
+        data.keys().hasOnly([
+          'projectId', 'name', 'category', 'description', 'features',
+          'functionalBenefits', 'emotionalBenefits', 'problemsSolved',
+          'differentiation', 'sellingPrice', 'productCost', 'grossMarginPct',
+          'lifecycleStage', 'targetCustomer', 'createdBy', 'createdAt'
+        ]) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 160 &&
+        data.sellingPrice is number && data.sellingPrice >= 0 &&
+        data.productCost is number && data.productCost >= 0;
+    }
+
+    function isValidObjective(data) {
+      return isValidScopedRecord(data) &&
+        data.keys().hasAll(['frameworkType', 'category', 'name', 'baseline', 'target', 'status']) &&
+        data.keys().hasOnly([
+          'projectId', 'frameworkType', 'category', 'name', 'description',
+          'baseline', 'target', 'unit', 'timeHorizon', 'kpi', 'owner',
+          'status', 'createdBy', 'createdAt'
+        ]) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 200 &&
+        data.frameworkType in ['SMART', 'OKR'];
+    }
+
+    function isValidAssumption(data) {
+      return isValidScopedRecord(data) &&
+        data.keys().hasAll(['name', 'relatedModule', 'classification', 'confidence', 'validationStatus']) &&
+        data.keys().hasOnly([
+          'projectId', 'name', 'description', 'relatedModule', 'valueText',
+          'source', 'classification', 'confidence', 'validationStatus',
+          'createdBy', 'createdAt'
+        ]) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 200;
+    }
+
+    function isValidCompetitor(data) {
+      return isValidScopedRecord(data) &&
+        data.keys().hasAll(['name', 'tier', 'priceScore', 'qualityScore', 'brandScore', 'digitalScore']) &&
+        data.keys().hasOnly([
+          'projectId', 'name', 'tier', 'businessModel', 'pricingPosition',
+          'valueProposition', 'priceScore', 'qualityScore', 'brandScore',
+          'digitalScore', 'notes', 'createdBy', 'createdAt'
+        ]) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 160 &&
+        data.priceScore is number && data.qualityScore is number &&
+        data.brandScore is number && data.digitalScore is number;
+    }
+
+    function isValidPersona(data) {
+      return isValidScopedRecord(data) &&
+        data.keys().hasAll(['name', 'sourceType', 'priceSensitivity']) &&
+        data.keys().hasOnly([
+          'projectId', 'name', 'sourceType', 'demographics', 'location',
+          'goals', 'painPoints', 'buyingMotivation', 'priceSensitivity',
+          'preferredChannels', 'objections', 'decisionCriteria',
+          'createdBy', 'createdAt'
+        ]) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 160 &&
+        data.sourceType in ['Actual Data', 'AI Hypothesis'];
+    }
+
+    function isValidCampaign(data) {
+      return isValidScopedRecord(data) &&
+        data.keys().hasAll(['name', 'status', 'plannedBudget', 'actualBudget']) &&
+        data.keys().hasOnly([
+          'projectId', 'name', 'objective', 'channel', 'targetAudience',
+          'startDate', 'endDate', 'status', 'plannedBudget', 'actualBudget',
+          'plannedReach', 'actualReach', 'plannedLeads', 'actualLeads',
+          'plannedConversions', 'actualConversions', 'plannedRevenue',
+          'actualRevenue', 'createdBy', 'createdAt'
+        ]) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 200 &&
+        data.status in ['Draft', 'Planned', 'In Review', 'Approved', 'Scheduled', 'Active', 'Completed', 'Cancelled'];
+    }
+
+    function isValidBudget(data) {
+      return isValidScopedRecord(data) &&
+        data.keys().hasAll(['period', 'category', 'name', 'plannedAmount', 'actualAmount', 'approvalStatus']) &&
+        data.keys().hasOnly([
+          'projectId', 'period', 'category', 'name', 'plannedAmount',
+          'actualAmount', 'approvalStatus', 'owner', 'createdBy', 'createdAt'
+        ]) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 200 &&
+        data.approvalStatus in ['Draft', 'Submitted', 'Under Review', 'Approved', 'Rejected', 'Revised'];
+    }
+
+    function isValidKpi(data) {
+      return isValidScopedRecord(data) &&
+        data.keys().hasAll(['category', 'name', 'baseline', 'target', 'actual']) &&
+        data.keys().hasOnly([
+          'projectId', 'category', 'name', 'formula', 'unit', 'baseline',
+          'target', 'actual', 'frequency', 'source', 'owner',
+          'createdBy', 'createdAt'
+        ]) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 160;
+    }
+
+    function isValidDataRecord(data) {
+      return data.keys().hasAll([
+          'moduleId', 'submoduleId', 'epistemicType', 'title', 'metricKey',
+          'numericValue', 'unit', 'notes', 'sourceLabel', 'createdBy',
+          'createdByEmail', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'projectId', 'moduleId', 'submoduleId', 'epistemicType', 'title', 'metricKey',
+          'numericValue', 'unit', 'notes', 'sourceLabel', 'createdBy',
+          'createdByEmail', 'createdAt'
+        ]) &&
+        data.moduleId is string && data.moduleId.size() <= 16 &&
+        data.submoduleId is string && data.submoduleId.size() >= 2 && data.submoduleId.size() <= 32 &&
+        data.epistemicType is string && data.epistemicType in ['actual_data', 'assumption', 'ai_hypothesis', 'forecast', 'simulation'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.numericValue is number &&
+        data.createdBy is string && data.createdBy.size() <= 128 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidModuleOutput(data) {
+      return data.keys().hasAll([
+          'moduleId', 'submoduleId', 'submoduleTitle', 'epistemicType',
+          'status', 'version', 'promptContext', 'framework',
+          'createdBy', 'createdByEmail', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'projectId', 'moduleId', 'submoduleId', 'submoduleTitle', 'epistemicType',
+          'status', 'version', 'promptContext', 'promptVersion', 'aiModel',
+          'generationTimeMs', 'userFeedback', 'framework', 'pythonResult',
+          'createdBy', 'createdByEmail', 'createdAt'
+        ]) &&
+        data.moduleId is string && data.moduleId.size() <= 16 &&
+        data.submoduleId is string && data.submoduleId.size() >= 2 && data.submoduleId.size() <= 32 &&
+        data.submoduleTitle is string && data.submoduleTitle.size() >= 1 && data.submoduleTitle.size() <= 200 &&
+        data.epistemicType is string && data.epistemicType in ['ai_hypothesis', 'simulation', 'forecast'] &&
+        data.status is string && data.status in ['Not Started', 'Draft', 'Generating', 'Generated', 'Under Review', 'Approved', 'Needs Revision', 'Archived'] &&
+        data.version is number && data.version >= 1 &&
+        data.promptContext is string && data.promptContext.size() <= 2500 &&
+        data.framework is map &&
+        (!('pythonResult' in data) || data.pythonResult == null || data.pythonResult is map) &&
+        data.createdBy is string && data.createdBy.size() <= 128 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidApprovalRequest(data) {
+      return data.keys().hasAll([
+          'moduleId', 'submoduleId', 'actionType', 'targetSystem', 'summary',
+          'riskLevel', 'payloadPreview', 'status', 'requestedBy',
+          'requestedByEmail', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'projectId', 'moduleId', 'submoduleId', 'actionType', 'targetSystem', 'summary',
+          'riskLevel', 'payloadPreview', 'status', 'requestedBy',
+          'requestedByEmail', 'reviewedBy', 'reviewedByEmail', 'reviewNote',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.moduleId is string && data.moduleId.size() <= 16 &&
+        data.submoduleId is string && data.submoduleId.size() >= 2 && data.submoduleId.size() <= 32 &&
+        data.riskLevel is string && data.riskLevel in ['rendah', 'sedang', 'tinggi'] &&
+        data.status is string && data.status in ['pending', 'approved', 'rejected', 'executed'] &&
+        data.requestedBy is string && data.requestedBy.size() <= 128 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll([
+          'actorUid', 'actorEmail', 'action', 'moduleId',
+          'epistemicType', 'summary', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'actorUid', 'actorEmail', 'action', 'moduleId',
+          'epistemicType', 'summary', 'createdAt'
+        ]) &&
+        data.actorUid is string && data.actorUid == request.auth.uid && data.actorUid.size() <= 128 &&
+        data.action is string && data.action.size() >= 1 && data.action.size() <= 120 &&
+        data.summary is string && data.summary.size() <= 600 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSyntheticPersona(data) {
+      return isValidScopedRecord(data) &&
+        data.keys().hasAll([
+          'name', 'segment', 'archetype', 'painPoints',
+          'preferredChannels', 'purchaseObjection', 'sourceType', 'behavioralParameters'
+        ]) &&
+        data.keys().hasOnly([
+          'projectId', 'linkedPersonaId', 'name', 'segment', 'archetype',
+          'painPoints', 'preferredChannels', 'purchaseObjection', 'sourceType',
+          'behavioralParameters', 'createdBy', 'createdAt'
+        ]) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 160 &&
+        data.segment is string && data.segment.size() <= 160 &&
+        data.sourceType in ['Actual Data', 'AI Hypothesis'] &&
+        data.behavioralParameters is map;
+    }
+
+    function isValidSimulationRun(data) {
+      return isValidScopedRecord(data) &&
+        data.keys().hasAll([
+          'moduleId', 'scenarioName', 'scenarioType', 'modelVersion',
+          'epistemicType', 'parameters', 'assumptionsSummary', 'status', 'createdByEmail'
+        ]) &&
+        data.keys().hasOnly([
+          'projectId', 'moduleId', 'scenarioName', 'scenarioType', 'modelVersion',
+          'epistemicType', 'parameters', 'pythonMetrics', 'aiAnalysis',
+          'assumptionsSummary', 'status', 'createdBy', 'createdByEmail', 'createdAt'
+        ]) &&
+        data.moduleId is string && data.moduleId.size() <= 16 &&
+        data.scenarioName is string && data.scenarioName.size() >= 1 && data.scenarioName.size() <= 200 &&
+        data.epistemicType in ['actual_data', 'assumption', 'ai_hypothesis', 'forecast', 'simulation', 'prediction'] &&
+        data.parameters is map &&
+        (!('pythonMetrics' in data) || data.pythonMetrics == null || data.pythonMetrics is map) &&
+        (!('aiAnalysis' in data) || data.aiAnalysis == null || data.aiAnalysis is map) &&
+        data.status in ['Draft', 'Completed', 'Calibrated', 'Archived'];
+    }
+
+    function isValidDecisionCase(data) {
+      return isValidScopedRecord(data) &&
+        data.keys().hasAll([
+          'title', 'marketingProblem', 'budgetConstraint', 'riskTolerance',
+          'timeHorizon', 'criteria', 'alternatives', 'selectedAlternativeId',
+          'recommendedSummary', 'expectedOutcome', 'actualOutcome', 'status', 'createdByEmail'
+        ]) &&
+        data.keys().hasOnly([
+          'projectId', 'title', 'marketingProblem', 'budgetConstraint', 'riskTolerance',
+          'timeHorizon', 'criteria', 'alternatives', 'selectedAlternativeId',
+          'recommendedSummary', 'challengeCritique', 'expectedOutcome', 'actualOutcome',
+          'status', 'createdBy', 'createdByEmail', 'createdAt'
+        ]) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.budgetConstraint is number && data.budgetConstraint >= 0 &&
+        data.riskTolerance in ['Rendah', 'Sedang', 'Tinggi'] &&
+        data.criteria is list && data.alternatives is list &&
+        data.status in ['Evaluating', 'Approved', 'Executed', 'Reviewed'];
+    }
+
+    function isValidMarketOpportunity(data) {
+      return isValidScopedRecord(data) &&
+        data.keys().hasAll([
+          'title', 'targetSegment', 'unmetNeedEvidence', 'competitorGap',
+          'valueProposition', 'opportunityScore', 'scores', 'validationPlan',
+          'mvpRecommendation', 'status'
+        ]) &&
+        data.keys().hasOnly([
+          'projectId', 'title', 'targetSegment', 'unmetNeedEvidence', 'competitorGap',
+          'valueProposition', 'opportunityScore', 'scores', 'validationPlan',
+          'mvpRecommendation', 'status', 'createdBy', 'createdAt'
+        ]) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.opportunityScore is number && data.opportunityScore >= 0 && data.opportunityScore <= 100 &&
+        data.scores is map &&
+        data.status in ['Identified', 'Under Research', 'Validation', 'Validated', 'Rejected', 'Ready for Execution'];
+    }
+
+    function isValidPredictionModel(data) {
+      return isValidScopedRecord(data) &&
+        data.keys().hasAll([
+          'modelName', 'modelType', 'modelVersion', 'datasetRows',
+          'positiveRatePct', 'featureColumns', 'evaluationMetrics',
+          'dataReadinessStatus', 'driftStatus', 'topFeatures', 'recommendationsSummary'
+        ]) &&
+        data.keys().hasOnly([
+          'projectId', 'modelName', 'modelType', 'modelVersion', 'datasetRows',
+          'positiveRatePct', 'featureColumns', 'evaluationMetrics',
+          'dataReadinessStatus', 'driftStatus', 'topFeatures', 'recommendationsSummary',
+          'createdBy', 'createdAt'
+        ]) &&
+        data.modelName is string && data.modelName.size() >= 1 && data.modelName.size() <= 160 &&
+        data.datasetRows is number && data.datasetRows >= 0 &&
+        data.featureColumns is list && data.evaluationMetrics is map && data.topFeatures is list &&
+        data.dataReadinessStatus in ['Ready', 'Insufficient Data'] &&
+        data.driftStatus in ['Nominal', 'Monitor Drift'];
+    }
+
+    function isValidAutonomousWorkflow(data) {
+      return isValidScopedRecord(data) &&
+        data.keys().hasAll([
+          'campaignName', 'objective', 'channelMix', 'budget', 'launchDate',
+          'completionDate', 'loopStage', 'tasks', 'optimizationNotes',
+          'approvalStatus', 'createdByEmail'
+        ]) &&
+        data.keys().hasOnly([
+          'projectId', 'campaignName', 'objective', 'channelMix', 'budget', 'launchDate',
+          'completionDate', 'loopStage', 'tasks', 'optimizationNotes',
+          'approvalStatus', 'createdBy', 'createdByEmail', 'createdAt'
+        ]) &&
+        data.campaignName is string && data.campaignName.size() >= 1 && data.campaignName.size() <= 200 &&
+        data.budget is number && data.budget >= 0 &&
+        data.tasks is list &&
+        data.approvalStatus in ['Draft', 'Pending Approval', 'Approved', 'Rejected'];
+    }
+
+    match /test/connection {
+      allow get: if isSignedIn();
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow create: if isOwner(userId) && isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isOwner(userId) && isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+
+      match /workspaceRefs/{workspaceId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(workspaceId);
+        allow list: if isOwner(userId) && isValidId(userId);
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(workspaceId) &&
+          isValidWorkspaceRef(incoming(), workspaceId) &&
+          incoming().createdAt == request.time;
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(workspaceId) &&
+          isValidWorkspaceRef(incoming(), workspaceId) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'industry', 'role']) &&
+          incoming().createdAt == existing().createdAt;
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(workspaceId);
+      }
+    }
+
+    match /workspaces/{workspaceId} {
+      allow get: if isValidId(workspaceId) && (isMember(workspaceId) || isWorkspaceOwner(workspaceId));
+      allow create: if isValidId(workspaceId) && isVerifiedUser() &&
+        isValidWorkspace(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(workspaceId) && isAdmin(workspaceId) &&
+        isValidWorkspace(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'industry']);
+
+      match /members/{memberUid} {
+        allow get: if isValidId(workspaceId) && isValidId(memberUid) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(memberUid) &&
+          isValidMember(incoming(), memberUid) &&
+          incoming().addedBy == request.auth.uid &&
+          incoming().addedAt == request.time &&
+          (
+            (isWorkspaceOwner(workspaceId) && memberUid == request.auth.uid && incoming().role == 'admin') ||
+            isAdmin(workspaceId)
+          );
+        allow update: if isValidId(workspaceId) && isValidId(memberUid) &&
+          isAdmin(workspaceId) &&
+          isValidMember(incoming(), memberUid) &&
+          incoming().uid == existing().uid &&
+          incoming().addedBy == existing().addedBy &&
+          incoming().addedAt == existing().addedAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['role', 'displayName']);
+        allow delete: if isValidId(workspaceId) && isValidId(memberUid) &&
+          isAdmin(workspaceId) && memberUid != get(workspacePath(workspaceId)).data.ownerId;
+      }
+
+      match /projects/{projectId} {
+        allow get: if isValidId(workspaceId) && isValidId(projectId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(projectId) &&
+          (canEdit(workspaceId) || isWorkspaceOwner(workspaceId)) &&
+          isValidProject(incoming()) &&
+          incoming().createdBy == request.auth.uid &&
+          incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(projectId) &&
+          canEdit(workspaceId) &&
+          isValidProject(incoming()) &&
+          incoming().createdBy == existing().createdBy &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'status']);
+      }
+
+      match /context/{contextId} {
+        allow get: if isValidId(workspaceId) && isValidId(contextId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(contextId) &&
+          (canEdit(workspaceId) || isWorkspaceOwner(workspaceId)) &&
+          isValidBusinessContext(incoming()) &&
+          incoming().updatedBy == request.auth.uid &&
+          incoming().updatedAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(contextId) &&
+          canEdit(workspaceId) &&
+          isValidBusinessContext(incoming()) &&
+          incoming().updatedBy == request.auth.uid &&
+          incoming().updatedAt == request.time;
+      }
+
+      match /products/{productId} {
+        allow get: if isValidId(workspaceId) && isValidId(productId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(productId) &&
+          canEdit(workspaceId) && isValidProduct(incoming()) &&
+          incoming().createdBy == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(productId) &&
+          canEdit(workspaceId) && isValidProduct(incoming()) &&
+          incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(workspaceId) && isValidId(productId) && canEdit(workspaceId);
+      }
+
+      match /objectives/{objectiveId} {
+        allow get: if isValidId(workspaceId) && isValidId(objectiveId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(objectiveId) &&
+          canEdit(workspaceId) && isValidObjective(incoming()) &&
+          incoming().createdBy == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(objectiveId) &&
+          canEdit(workspaceId) && isValidObjective(incoming()) &&
+          incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(workspaceId) && isValidId(objectiveId) && canEdit(workspaceId);
+      }
+
+      match /assumptions/{assumptionId} {
+        allow get: if isValidId(workspaceId) && isValidId(assumptionId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(assumptionId) &&
+          canEdit(workspaceId) && isValidAssumption(incoming()) &&
+          incoming().createdBy == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(assumptionId) &&
+          canEdit(workspaceId) && isValidAssumption(incoming()) &&
+          incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(workspaceId) && isValidId(assumptionId) && canEdit(workspaceId);
+      }
+
+      match /competitors/{competitorId} {
+        allow get: if isValidId(workspaceId) && isValidId(competitorId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(competitorId) &&
+          canEdit(workspaceId) && isValidCompetitor(incoming()) &&
+          incoming().createdBy == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(competitorId) &&
+          canEdit(workspaceId) && isValidCompetitor(incoming()) &&
+          incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(workspaceId) && isValidId(competitorId) && canEdit(workspaceId);
+      }
+
+      match /personas/{personaId} {
+        allow get: if isValidId(workspaceId) && isValidId(personaId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(personaId) &&
+          canEdit(workspaceId) && isValidPersona(incoming()) &&
+          incoming().createdBy == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(personaId) &&
+          canEdit(workspaceId) && isValidPersona(incoming()) &&
+          incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(workspaceId) && isValidId(personaId) && canEdit(workspaceId);
+      }
+
+      match /campaigns/{campaignId} {
+        allow get: if isValidId(workspaceId) && isValidId(campaignId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(campaignId) &&
+          canEdit(workspaceId) && isValidCampaign(incoming()) &&
+          incoming().createdBy == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(campaignId) &&
+          canEdit(workspaceId) && isValidCampaign(incoming()) &&
+          incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(workspaceId) && isValidId(campaignId) && canEdit(workspaceId);
+      }
+
+      match /budgets/{budgetId} {
+        allow get: if isValidId(workspaceId) && isValidId(budgetId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(budgetId) &&
+          canEdit(workspaceId) && isValidBudget(incoming()) &&
+          incoming().createdBy == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(budgetId) &&
+          canEdit(workspaceId) && isValidBudget(incoming()) &&
+          incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(workspaceId) && isValidId(budgetId) && canEdit(workspaceId);
+      }
+
+      match /kpis/{kpiId} {
+        allow get: if isValidId(workspaceId) && isValidId(kpiId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(kpiId) &&
+          canEdit(workspaceId) && isValidKpi(incoming()) &&
+          incoming().createdBy == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(kpiId) &&
+          canEdit(workspaceId) && isValidKpi(incoming()) &&
+          incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(workspaceId) && isValidId(kpiId) && canEdit(workspaceId);
+      }
+
+      match /dataRecords/{recordId} {
+        allow get: if isValidId(workspaceId) && isValidId(recordId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(recordId) &&
+          canEdit(workspaceId) &&
+          isValidDataRecord(incoming()) &&
+          incoming().createdBy == request.auth.uid &&
+          incoming().createdAt == request.time;
+        allow delete: if isValidId(workspaceId) && isValidId(recordId) &&
+          (isAdmin(workspaceId) || (canEdit(workspaceId) && existing().createdBy == request.auth.uid));
+      }
+
+      match /moduleOutputs/{outputId} {
+        allow get: if isValidId(workspaceId) && isValidId(outputId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(outputId) &&
+          canEdit(workspaceId) &&
+          isValidModuleOutput(incoming()) &&
+          incoming().createdBy == request.auth.uid &&
+          incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(outputId) &&
+          canEdit(workspaceId) &&
+          isValidModuleOutput(incoming()) &&
+          incoming().createdBy == existing().createdBy &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'userFeedback', 'framework']);
+        allow delete: if isValidId(workspaceId) && isValidId(outputId) &&
+          (isAdmin(workspaceId) || (canEdit(workspaceId) && existing().createdBy == request.auth.uid));
+      }
+
+      match /approvals/{approvalId} {
+        allow get: if isValidId(workspaceId) && isValidId(approvalId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(approvalId) &&
+          canEdit(workspaceId) &&
+          isValidApprovalRequest(incoming()) &&
+          incoming().status == 'pending' &&
+          incoming().requestedBy == request.auth.uid &&
+          incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(approvalId) &&
+          canApprove(workspaceId) &&
+          isValidApprovalRequest(incoming()) &&
+          incoming().moduleId == existing().moduleId &&
+          incoming().submoduleId == existing().submoduleId &&
+          incoming().requestedBy == existing().requestedBy &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().reviewedBy == request.auth.uid &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'status', 'reviewedBy', 'reviewedByEmail', 'reviewNote', 'updatedAt'
+          ]) &&
+          (
+            (existing().status == 'pending' && incoming().status in ['approved', 'rejected']) ||
+            (existing().status == 'approved' && incoming().status == 'executed')
+          );
+      }
+
+      match /auditLogs/{logId} {
+        allow get: if isValidId(workspaceId) && isValidId(logId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(logId) &&
+          isMember(workspaceId) &&
+          isValidAuditLog(incoming()) &&
+          incoming().createdAt == request.time;
+      }
+
+      match /syntheticPersonas/{syntheticPersonaId} {
+        allow get: if isValidId(workspaceId) && isValidId(syntheticPersonaId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(syntheticPersonaId) &&
+          canEdit(workspaceId) && isValidSyntheticPersona(incoming()) &&
+          incoming().createdBy == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(syntheticPersonaId) &&
+          canEdit(workspaceId) && isValidSyntheticPersona(incoming()) &&
+          incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(workspaceId) && isValidId(syntheticPersonaId) && canEdit(workspaceId);
+      }
+
+      match /simulationRuns/{simulationId} {
+        allow get: if isValidId(workspaceId) && isValidId(simulationId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(simulationId) &&
+          canEdit(workspaceId) && isValidSimulationRun(incoming()) &&
+          incoming().createdBy == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(simulationId) &&
+          canEdit(workspaceId) && isValidSimulationRun(incoming()) &&
+          incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(workspaceId) && isValidId(simulationId) &&
+          (isAdmin(workspaceId) || (canEdit(workspaceId) && existing().createdBy == request.auth.uid));
+      }
+
+      match /decisionCases/{caseId} {
+        allow get: if isValidId(workspaceId) && isValidId(caseId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(caseId) &&
+          canEdit(workspaceId) && isValidDecisionCase(incoming()) &&
+          incoming().createdBy == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(caseId) &&
+          isValidDecisionCase(incoming()) &&
+          incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt &&
+          (
+            (incoming().status in ['Approved', 'Executed'] && canApprove(workspaceId)) ||
+            (incoming().status in ['Evaluating', 'Reviewed'] && canEdit(workspaceId))
+          );
+        allow delete: if isValidId(workspaceId) && isValidId(caseId) && canApprove(workspaceId);
+      }
+
+      match /marketOpportunities/{oppId} {
+        allow get: if isValidId(workspaceId) && isValidId(oppId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(oppId) &&
+          canEdit(workspaceId) && isValidMarketOpportunity(incoming()) &&
+          incoming().createdBy == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(oppId) &&
+          canEdit(workspaceId) && isValidMarketOpportunity(incoming()) &&
+          incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(workspaceId) && isValidId(oppId) && canEdit(workspaceId);
+      }
+
+      match /predictionModels/{modelId} {
+        allow get: if isValidId(workspaceId) && isValidId(modelId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(modelId) &&
+          canEdit(workspaceId) && isValidPredictionModel(incoming()) &&
+          incoming().createdBy == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(modelId) &&
+          canEdit(workspaceId) && isValidPredictionModel(incoming()) &&
+          incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(workspaceId) && isValidId(modelId) &&
+          (isAdmin(workspaceId) || (canEdit(workspaceId) && existing().createdBy == request.auth.uid));
+      }
+
+      match /autonomousWorkflows/{workflowId} {
+        allow get: if isValidId(workspaceId) && isValidId(workflowId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId) && isMember(workspaceId);
+        allow create: if isValidId(workspaceId) && isValidId(workflowId) &&
+          canEdit(workspaceId) && isValidAutonomousWorkflow(incoming()) &&
+          incoming().approvalStatus in ['Draft', 'Pending Approval'] &&
+          incoming().createdBy == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(workflowId) &&
+          isValidAutonomousWorkflow(incoming()) &&
+          incoming().createdBy == existing().createdBy && incoming().createdAt == existing().createdAt &&
+          (
+            (incoming().approvalStatus in ['Approved', 'Rejected'] && canApprove(workspaceId)) ||
+            (incoming().approvalStatus in ['Draft', 'Pending Approval'] && canEdit(workspaceId))
+          );
+        allow delete: if isValidId(workspaceId) && isValidId(workflowId) && canApprove(workspaceId);
+      }
+    }
+  }
+}

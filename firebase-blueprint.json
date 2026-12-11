@@ -1,0 +1,345 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pengguna privat terisolasi per UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "WorkspaceRef": {
+      "title": "WorkspaceRef",
+      "description": "Indeks keanggotaan workspace milik pengguna.",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "industry": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "strategist", "analyst", "viewer"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["workspaceId", "name", "industry", "role", "createdAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Entitas root isolasi proyek MarketingOS.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "industry": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "industry", "ownerId", "createdAt"]
+    },
+    "WorkspaceMember": {
+      "title": "WorkspaceMember",
+      "description": "Anggota dan peran RBAC workspace.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "strategist", "analyst", "viewer"] },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "addedBy", "addedAt"]
+    },
+    "MarketingProject": {
+      "title": "MarketingProject",
+      "description": "Proyek pemasaran terisolasi di dalam workspace.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["active", "planning", "paused", "completed"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "status", "createdBy", "createdAt"]
+    },
+    "BusinessContext": {
+      "title": "BusinessContext",
+      "description": "Konteks bisnis bersama (Single Source of Truth).",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "maxLength": 160 },
+        "industry": { "type": "string", "maxLength": 160 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyName", "industry", "updatedBy", "updatedAt"]
+    },
+    "ProductEntity": {
+      "title": "ProductEntity",
+      "description": "Katalog produk/layanan dengan struktur fitur, manfaat, dan margin.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "sellingPrice": { "type": "number" },
+        "productCost": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "name", "sellingPrice", "productCost", "createdBy", "createdAt"]
+    },
+    "BusinessObjective": {
+      "title": "BusinessObjective",
+      "description": "SMART Goals & OKR bisnis.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 200 },
+        "frameworkType": { "type": "string", "enum": ["SMART", "OKR"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "name", "frameworkType", "createdBy", "createdAt"]
+    },
+    "AssumptionEntry": {
+      "title": "AssumptionEntry",
+      "description": "Registri asumsi eksplisit beserta klasifikasi dan status validasi.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 200 },
+        "classification": { "type": "string" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "name", "classification", "createdBy", "createdAt"]
+    },
+    "CompetitorEntity": {
+      "title": "CompetitorEntity",
+      "description": "Profil kompetitor dan skor benchmarking.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "tier": { "type": "string" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "name", "tier", "createdBy", "createdAt"]
+    },
+    "PersonaEntity": {
+      "title": "PersonaEntity",
+      "description": "Buyer persona aktual maupun hipotetis.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "sourceType": { "type": "string", "enum": ["Actual Data", "AI Hypothesis"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "name", "sourceType", "createdBy", "createdAt"]
+    },
+    "CampaignEntity": {
+      "title": "CampaignEntity",
+      "description": "Rencana kampanye, workflow, dan pelacakan aktual vs rencana.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "name", "status", "createdBy", "createdAt"]
+    },
+    "BudgetAllocationItem": {
+      "title": "BudgetAllocationItem",
+      "description": "Alokasi anggaran pemasaran dan alur persetujuan.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 200 },
+        "approvalStatus": { "type": "string" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "name", "approvalStatus", "createdBy", "createdAt"]
+    },
+    "KpiRecordItem": {
+      "title": "KpiRecordItem",
+      "description": "Registri KPI 7 kategori (Baseline, Target, Actual).",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "name", "category", "createdBy", "createdAt"]
+    },
+    "DataRecord": {
+      "title": "DataRecord",
+      "description": "Data aktual, asumsi, hipotesis, proyeksi, dan simulasi.",
+      "type": "object",
+      "properties": {
+        "moduleId": { "type": "string", "maxLength": 16 },
+        "epistemicType": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["moduleId", "epistemicType", "title", "createdBy", "createdAt"]
+    },
+    "ModuleOutput": {
+      "title": "ModuleOutput",
+      "description": "Output framework 17-bagian berversi dengan status dan riwayat AI.",
+      "type": "object",
+      "properties": {
+        "moduleId": { "type": "string", "maxLength": 16 },
+        "submoduleId": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string" },
+        "version": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["moduleId", "submoduleId", "status", "version", "createdBy", "createdAt"]
+    },
+    "ApprovalRequest": {
+      "title": "ApprovalRequest",
+      "description": "Antrean persetujuan manusia untuk aksi eksternal AI.",
+      "type": "object",
+      "properties": {
+        "moduleId": { "type": "string", "maxLength": 16 },
+        "status": { "type": "string" },
+        "requestedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["moduleId", "status", "requestedBy", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Jejak audit permanen (append-only).",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "action", "createdAt"]
+    },
+    "SyntheticPersona": {
+      "title": "SyntheticPersona",
+      "description": "Persona sintetis M13 untuk simulasi War Room dengan 10 parameter perilaku.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "segment": { "type": "string", "maxLength": 120 },
+        "sourceType": { "type": "string", "enum": ["Actual Data", "AI Hypothesis"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "name", "segment", "sourceType", "createdBy", "createdAt"]
+    },
+    "SimulationRun": {
+      "title": "SimulationRun",
+      "description": "Log simulasi Fase 5–7 (War Room, Competitive, What-If, Digital Twin, Pre-Mortem, Stress Test, Resource Optimizer, Brand Perception).",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "moduleId": { "type": "string", "maxLength": 16 },
+        "scenarioName": { "type": "string", "maxLength": 200 },
+        "epistemicType": { "type": "string" },
+        "status": { "type": "string", "enum": ["Draft", "Completed", "Calibrated", "Archived"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "moduleId", "scenarioName", "epistemicType", "status", "createdBy", "createdAt"]
+    },
+    "DecisionCase": {
+      "title": "DecisionCase",
+      "description": "Kasus keputusan strategis MCDA M17 beserta trade-off, challenge AI, dan hasil aktual.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["Evaluating", "Approved", "Executed", "Reviewed"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "title", "status", "createdBy", "createdAt"]
+    },
+    "MarketOpportunity": {
+      "title": "MarketOpportunity",
+      "description": "Peluang pasar & white space M20 beserta skor 8 kriteria dan rencana validasi.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "opportunityScore": { "type": "number" },
+        "status": { "type": "string", "enum": ["Identified", "Under Research", "Validation", "Validated", "Rejected", "Ready for Execution"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "title", "opportunityScore", "status", "createdBy", "createdAt"]
+    },
+    "PredictionModel": {
+      "title": "PredictionModel",
+      "description": "Model prediksi perilaku pelanggan M25 (ML Python dengan ROC-AUC, PR-AUC, F1, Confusion Matrix).",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "modelName": { "type": "string", "maxLength": 160 },
+        "modelType": { "type": "string", "maxLength": 80 },
+        "dataReadinessStatus": { "type": "string", "enum": ["Ready", "Insufficient Data"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "modelName", "modelType", "dataReadinessStatus", "createdBy", "createdAt"]
+    },
+    "AutonomousWorkflow": {
+      "title": "AutonomousWorkflow",
+      "description": "Alur kampanye terkelola M27 (Kanban 7 kolom, dependensi critical path, Human-in-the-Loop).",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "campaignName": { "type": "string", "maxLength": 200 },
+        "approvalStatus": { "type": "string", "enum": ["Draft", "Pending Approval", "Approved", "Rejected"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "campaignName", "approvalStatus", "createdBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Profil pengguna privat." },
+    "/users/{userId}/workspaceRefs/{workspaceId}": { "schema": { "$ref": "#/entities/WorkspaceRef" }, "description": "Daftar workspace pengguna." },
+    "/workspaces/{workspaceId}": { "schema": { "$ref": "#/entities/Workspace" }, "description": "Dokumen induk workspace." },
+    "/workspaces/{workspaceId}/members/{memberUid}": { "schema": { "$ref": "#/entities/WorkspaceMember" }, "description": "Anggota & RBAC." },
+    "/workspaces/{workspaceId}/projects/{projectId}": { "schema": { "$ref": "#/entities/MarketingProject" }, "description": "Proyek di dalam workspace." },
+    "/workspaces/{workspaceId}/context/{contextId}": { "schema": { "$ref": "#/entities/BusinessContext" }, "description": "Konteks bisnis bersama." },
+    "/workspaces/{workspaceId}/products/{productId}": { "schema": { "$ref": "#/entities/ProductEntity" }, "description": "Portofolio produk." },
+    "/workspaces/{workspaceId}/objectives/{objectiveId}": { "schema": { "$ref": "#/entities/BusinessObjective" }, "description": "SMART & OKR." },
+    "/workspaces/{workspaceId}/assumptions/{assumptionId}": { "schema": { "$ref": "#/entities/AssumptionEntry" }, "description": "Registri asumsi." },
+    "/workspaces/{workspaceId}/competitors/{competitorId}": { "schema": { "$ref": "#/entities/CompetitorEntity" }, "description": "Kompetitor." },
+    "/workspaces/{workspaceId}/personas/{personaId}": { "schema": { "$ref": "#/entities/PersonaEntity" }, "description": "Persona pelanggan." },
+    "/workspaces/{workspaceId}/campaigns/{campaignId}": { "schema": { "$ref": "#/entities/CampaignEntity" }, "description": "Kampanye & tracker." },
+    "/workspaces/{workspaceId}/budgets/{budgetId}": { "schema": { "$ref": "#/entities/BudgetAllocationItem" }, "description": "Anggaran pemasaran." },
+    "/workspaces/{workspaceId}/kpis/{kpiId}": { "schema": { "$ref": "#/entities/KpiRecordItem" }, "description": "Metrik KPI." },
+    "/workspaces/{workspaceId}/dataRecords/{recordId}": { "schema": { "$ref": "#/entities/DataRecord" }, "description": "Data ledger epistemik." },
+    "/workspaces/{workspaceId}/moduleOutputs/{outputId}": { "schema": { "$ref": "#/entities/ModuleOutput" }, "description": "Output framework terversi." },
+    "/workspaces/{workspaceId}/approvals/{approvalId}": { "schema": { "$ref": "#/entities/ApprovalRequest" }, "description": "Persetujuan manusia." },
+    "/workspaces/{workspaceId}/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Audit log append-only." },
+    "/workspaces/{workspaceId}/syntheticPersonas/{syntheticPersonaId}": { "schema": { "$ref": "#/entities/SyntheticPersona" }, "description": "Persona sintetis War Room (M13)." },
+    "/workspaces/{workspaceId}/simulationRuns/{simulationId}": { "schema": { "$ref": "#/entities/SimulationRun" }, "description": "Riwayat simulasi Fase 5-7." },
+    "/workspaces/{workspaceId}/decisionCases/{caseId}": { "schema": { "$ref": "#/entities/DecisionCase" }, "description": "Kasus keputusan MCDA (M17)." },
+    "/workspaces/{workspaceId}/marketOpportunities/{oppId}": { "schema": { "$ref": "#/entities/MarketOpportunity" }, "description": "Peluang white space (M20)." },
+    "/workspaces/{workspaceId}/predictionModels/{modelId}": { "schema": { "$ref": "#/entities/PredictionModel" }, "description": "Registri model ML perilaku pelanggan (M25)." },
+    "/workspaces/{workspaceId}/autonomousWorkflows/{workflowId}": { "schema": { "$ref": "#/entities/AutonomousWorkflow" }, "description": "Alur kerja kampanye otonom terkelola (M27)." }
+  }
+}

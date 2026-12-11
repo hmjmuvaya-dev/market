@@ -1,0 +1,2988 @@
+# MARKETINGOS
+# MASTER PRODUCT DEVELOPMENT PROMPT
+## PHASE 1–4 — CORE MARKETING INTELLIGENCE, FRAMEWORK GENERATION & EXECUTION PLATFORM
+
+**Product:** MarketingOS
+
+**Product Category:** AI-Powered Marketing Intelligence, Strategy Generation, Marketing Planning & Performance Analytics Platform
+
+**Development Scope:** Phase 1, Phase 2, Phase 3 and Phase 4
+
+**Development Approach:** Modular Architecture → Integrated Marketing Intelligence → AI-Powered Strategy Generation → Campaign Execution & Analytics
+
+**Primary Language:** Bahasa Indonesia
+
+**Primary Objective:** Develop a complete, functional and interconnected AI-powered marketing platform capable of transforming business information into comprehensive marketing frameworks, market intelligence, customer insights, competitive analysis, strategic recommendations, marketing plans, campaign execution plans, budget models and performance analytics.
+
+---
+
+# PART 1 — MASTER DEVELOPMENT DIRECTIVE
+
+## 1.1 Product Vision
+
+MarketingOS harus dikembangkan sebagai platform marketing intelligence yang mampu membantu pengguna memahami bisnis, menganalisis pasar, mengidentifikasi kebutuhan pelanggan, mengevaluasi kompetitor, merumuskan strategi dan menerjemahkan strategi tersebut menjadi rencana pemasaran yang dapat dijalankan.
+
+Platform tidak boleh hanya berfungsi sebagai AI content generator yang menghasilkan caption, artikel atau ide promosi.
+
+MarketingOS harus berfungsi sebagai integrated marketing strategy operating system yang menghubungkan seluruh proses pemasaran dari business understanding sampai performance evaluation.
+
+Pengguna harus dapat memasukkan informasi bisnis satu kali, kemudian menggunakan informasi tersebut sebagai konteks bersama untuk seluruh framework marketing.
+
+AI harus memahami hubungan antara satu framework dengan framework lainnya.
+
+Sebagai contoh, hasil Customer Segmentation harus dapat digunakan secara otomatis dalam STP Analysis. Hasil STP harus menjadi dasar Positioning Strategy. Positioning kemudian memengaruhi Value Proposition, Marketing Mix, Brand Strategy, Digital Channel Strategy dan Campaign Planning.
+
+Dengan pendekatan tersebut, setiap modul menjadi bagian dari satu kesatuan sistem dan bukan kumpulan fitur yang berdiri sendiri.
+
+## 1.2 Development Scope
+
+Implementasikan empat fase berikut dalam satu ekosistem terintegrasi.
+
+| Phase | Scope | Primary Objective |
+|---|---|---|
+| Phase 1 | Business Foundation & AI Framework Engine | Membangun fondasi data bisnis dan mesin AI |
+| Phase 2 | Core Marketing Intelligence | Mengembangkan analisis pasar, pelanggan dan kompetitor |
+| Phase 3 | Marketing Strategy & Framework | Menghasilkan strategi pemasaran komprehensif |
+| Phase 4 | Campaign, Financial Planning & Analytics | Mengubah strategi menjadi rencana operasional dan mengukur hasilnya |
+
+Seluruh modul dan submodul yang disebutkan dalam dokumen ini merupakan bagian dari product scope dan tidak boleh dihilangkan.
+
+## 1.3 Mandatory Development Principles
+
+1. Build real functionality rather than static UI demonstrations.
+2. Use PostgreSQL as the Single Source of Truth.
+3. Maintain a unified business context across all modules.
+4. Use structured AI output with schema validation.
+5. Use Python for deterministic calculations and analytical processing.
+6. Separate actual data, assumptions, AI-generated hypotheses, forecasts and simulation results.
+7. Every AI-generated framework must contain descriptions, explanations, insights and actionable recommendations.
+8. Use professional and natural Bahasa Indonesia while retaining standard English technical terminology.
+9. All generated outputs must be editable, savable, versioned and exportable.
+10. Implement proper authentication, workspace isolation and authorization.
+11. Every module must have real frontend, backend, database and integration functionality.
+12. Never mark a feature as completed before its acceptance criteria have passed.
+
+---
+
+# PART 2 — PHASE 1
+# BUSINESS FOUNDATION & AI FRAMEWORK GENERATION ENGINE
+
+## 2.1 Phase Objective
+
+Membangun fondasi utama MarketingOS melalui Business Intelligence Foundation dan AI Framework Generation Engine.
+
+Phase ini menjadi dasar seluruh fase berikutnya.
+
+Sebelum AI menyusun strategi pemasaran, sistem harus memahami karakteristik bisnis, produk, kondisi keuangan, tujuan perusahaan dan informasi pendukung lainnya.
+
+AI harus memiliki kemampuan membaca informasi bisnis, menyusun konteks, mengidentifikasi informasi yang belum tersedia dan menghasilkan analisis awal yang relevan.
+
+## 2.2 Module M00 — Executive Dashboard
+
+### Objective
+
+Membangun dashboard utama yang menjadi pusat navigasi dan monitoring kondisi marketing.
+
+### Submodule A — Marketing Overview
+
+Tampilkan ringkasan:
+
+- Active Marketing Projects
+- Business Profile Completion
+- Framework Completion
+- Market Intelligence Status
+- Customer Intelligence Status
+- Competitor Intelligence Status
+- Marketing Strategy Status
+- Campaign Status
+- Marketing Budget
+- Marketing Performance
+
+### Submodule B — Strategic Insight Feed
+
+AI menghasilkan insight berdasarkan informasi yang tersedia.
+
+Setiap insight memiliki:
+
+- Insight Title
+- Insight Description
+- Supporting Data
+- Business Implication
+- Recommended Action
+- Related Module
+- Priority Level
+
+### Submodule C — Priority Action Center
+
+Menampilkan aktivitas yang perlu diselesaikan.
+
+Klasifikasi:
+
+- Critical
+- High
+- Medium
+- Low
+
+Prioritas harus mempertimbangkan dampak bisnis, urgensi, dependency dan kesiapan implementasi.
+
+### Submodule D — Framework Progress Tracker
+
+Menampilkan tingkat penyelesaian seluruh framework.
+
+Contoh:
+
+- Business Foundation: 100%
+- Market Intelligence: 75%
+- Customer Intelligence: 60%
+- Competitive Intelligence: 40%
+- Marketing Strategy: Not Started
+- Campaign Planning: Not Started
+
+Persentase harus berasal dari status penyelesaian aktual, bukan angka statis.
+
+### Submodule E — Project Overview
+
+Pengguna dapat membuat dan mengelola beberapa marketing projects dalam workspace yang sama.
+
+Setiap project mempunyai business context, framework outputs, campaign plans, budget dan performance records masing-masing.
+
+---
+
+## 2.3 Module M01 — Business Intelligence Foundation
+
+### Objective
+
+Membangun database informasi bisnis yang menjadi sumber konteks utama untuk seluruh AI analysis.
+
+### A. Business Profile
+
+Implementasikan form input:
+
+- Company Name
+- Business Name
+- Industry
+- Business Category
+- Business Description
+- Business Location
+- Business Coverage
+- Business Model
+- Business Stage
+- Business Size
+- Target Market
+- Business Vision
+- Business Mission
+- Business Objectives
+
+Tambahkan kemampuan untuk mengedit, menyimpan dan memperbarui informasi.
+
+### B. Business Model Analysis
+
+AI menganalisis:
+
+- Value Proposition
+- Customer Segments
+- Customer Relationships
+- Channels
+- Revenue Streams
+- Key Activities
+- Key Resources
+- Key Partnerships
+- Cost Structure
+
+Gunakan Business Model Canvas sebagai framework utama.
+
+Output harus menjelaskan hubungan antarkomponen dan bagaimana model bisnis menghasilkan nilai ekonomi.
+
+### C. Product & Service Intelligence
+
+Buat Product Management Workspace.
+
+Setiap produk atau layanan memiliki:
+
+- Product Name
+- Product Category
+- Product Description
+- Product Features
+- Product Benefits
+- Customer Problems Solved
+- Product Differentiation
+- Selling Price
+- Product Cost
+- Gross Margin
+- Product Lifecycle Stage
+- Target Customer
+
+AI harus mampu membedakan product features, functional benefits, emotional benefits dan customer value.
+
+### D. Business Financial Context
+
+Sediakan input:
+
+- Revenue
+- Selling Price
+- Product Cost
+- Variable Cost
+- Fixed Cost
+- Gross Profit
+- Gross Margin
+- Marketing Budget
+- Sales Target
+- Customer Acquisition Cost
+- Average Order Value
+- Customer Lifetime Value
+
+Tambahkan perhitungan otomatis menggunakan Python.
+
+Jangan meminta pengguna memasukkan angka yang sebenarnya dapat dihitung dari data yang sudah tersedia.
+
+Jika data belum tersedia, tampilkan status Missing Data dan berikan rekomendasi data yang diperlukan.
+
+### E. Business Objectives & Goal Setting
+
+Implementasikan:
+
+- SMART Goals
+- OKR
+- Revenue Objectives
+- Market Share Objectives
+- Customer Acquisition Objectives
+- Brand Awareness Objectives
+- Retention Objectives
+- Growth Objectives
+
+Setiap objective memiliki:
+
+- Objective Name
+- Description
+- Baseline
+- Target
+- Measurement Unit
+- Time Horizon
+- KPI
+- Responsible Owner
+- Status
+
+### F. Business Data Repository
+
+Sediakan kemampuan:
+
+- Manual Input
+- Excel Upload
+- CSV Upload
+- PDF Upload
+- Document Extraction
+- Data Preview
+- Data Validation
+- Data Source Tracking
+- File Management
+- Data Versioning
+
+Setiap data yang diunggah harus dapat ditelusuri sumbernya.
+
+Jangan langsung memasukkan hasil ekstraksi dokumen ke dalam business context sebelum proses validasi.
+
+### G. Assumption Register
+
+Menyimpan asumsi yang digunakan dalam analisis.
+
+Setiap asumsi memiliki:
+
+- Assumption Name
+- Description
+- Related Module
+- Assumption Value
+- Source
+- Confidence
+- Validation Status
+- Created Date
+
+Klasifikasikan asumsi menjadi:
+
+- User Provided
+- Derived from Data
+- AI Generated
+- External Research
+- Unverified Hypothesis
+
+### H. AI Business Understanding Engine
+
+AI harus membaca seluruh informasi yang tersedia dan menghasilkan:
+
+1. Business Overview
+2. Business Model Interpretation
+3. Product Portfolio Analysis
+4. Revenue Model Interpretation
+5. Business Strengths
+6. Business Weaknesses
+7. Key Business Drivers
+8. Marketing Readiness Assessment
+9. Initial Marketing Hypothesis
+10. Missing Information Analysis
+
+Setiap temuan harus mempunyai penjelasan yang relevan dengan kondisi bisnis.
+
+### Expected Output
+
+Business Intelligence Profile yang dapat digunakan secara otomatis oleh seluruh modul MarketingOS.
+
+---
+
+## 2.4 Module M12 — AI Marketing Intelligence Engine
+
+### Objective
+
+Membangun mesin AI utama yang mengatur proses generation, analysis, validation dan interpretation seluruh framework marketing.
+
+### A. AI Framework Generator
+
+Pengguna memilih framework yang ingin dihasilkan.
+
+Sistem mengambil business context dan data relevan secara otomatis.
+
+AI menghasilkan framework sesuai struktur output standar.
+
+Fitur:
+
+- Generate Complete Framework
+- Generate Individual Section
+- Regenerate Selected Section
+- Expand Analysis
+- Simplify Explanation
+- Generate Alternative Strategy
+- Compare Outputs
+- Save Generated Result
+- Edit AI Result
+- Regenerate with Additional Context
+
+### B. AI Insight Generator
+
+Setiap analisis harus menghasilkan insight yang menjelaskan:
+
+- What Happened
+- Why It Matters
+- Business Implication
+- Strategic Opportunity
+- Recommended Action
+
+AI tidak boleh sekadar mengulang data dalam bentuk kalimat.
+
+### C. AI Research Assistant
+
+Membantu pengguna:
+
+- Membuat research questions
+- Menyusun survey questions
+- Membuat interview guides
+- Menganalisis hasil penelitian
+- Mengidentifikasi customer pain points
+- Menemukan market opportunities
+
+Jika menggunakan external research, simpan URL, nama sumber, tanggal publikasi dan tanggal pengambilan data.
+
+### D. AI Marketing Consultant
+
+Sediakan conversational AI yang memahami keseluruhan konteks project.
+
+Pengguna dapat bertanya:
+
+- Mengapa target market ini lebih menarik?
+- Apakah positioning sudah sesuai?
+- Apa kelemahan strategi pricing?
+- Channel mana yang lebih relevan?
+- Bagaimana meningkatkan conversion?
+
+Jawaban harus menggunakan data dan framework yang sudah tersedia.
+
+### E. AI Multi-Agent Architecture
+
+Buat agent dengan tanggung jawab terpisah:
+
+| Agent | Responsibility |
+|---|---|
+| Business Analyst | Memahami bisnis |
+| Market Researcher | Menganalisis pasar |
+| Customer Analyst | Menganalisis pelanggan |
+| Competitor Analyst | Menganalisis kompetitor |
+| Marketing Strategist | Menyusun strategi |
+| Campaign Planner | Menyusun campaign |
+| Financial Analyst | Menghitung aspek finansial |
+| Performance Analyst | Mengevaluasi hasil |
+
+Setiap agent harus menggunakan shared project context.
+
+### F. AI Output Validator
+
+Validasi output berdasarkan:
+
+- Schema Validity
+- Completeness
+- Relevance
+- Internal Consistency
+- Evidence Availability
+- Assumption Transparency
+- Calculation Accuracy
+- Actionability
+
+### G. AI Generation History
+
+Simpan:
+
+- Prompt Version
+- AI Model
+- Input Context
+- Generated Output
+- Generation Time
+- Token Usage
+- Validation Result
+- User Feedback
+
+### H. Standard AI Framework Output
+
+Gunakan struktur wajib berikut:
+
+1. Framework Overview
+2. Framework Objective
+3. Business Context
+4. Methodology
+5. Input Data
+6. Analysis
+7. Key Findings
+8. Strategic Insight
+9. Business Implication
+10. Recommendations
+11. Action Plan
+12. KPI
+13. Risk Assessment
+14. Assumptions
+15. Source & Evidence
+16. Confidence Level
+17. Limitations
+
+### I. Language and Writing Standard
+
+Seluruh output wajib menggunakan:
+
+- Bahasa Indonesia sederhana.
+- Kalimat yang mengalir dan profesional.
+- Penjelasan yang mudah dipahami.
+- Istilah teknis marketing dalam bahasa Inggris.
+- Analisis yang mendalam tetapi tidak bertele-tele.
+- Insight yang persuasif dan relevan.
+- Rekomendasi yang konkret.
+- Penjelasan hubungan sebab dan akibat.
+
+Hindari output berupa daftar singkat tanpa penjelasan substantif.
+
+---
+
+# PART 3 — PHASE 2
+# CORE MARKETING INTELLIGENCE
+
+## 3.1 Phase Objective
+
+Membangun tiga pilar utama marketing intelligence:
+
+1. Market Intelligence
+2. Customer Intelligence
+3. Competitive Intelligence
+
+Ketiga modul harus dapat menggunakan business context dari Phase 1 dan saling bertukar hasil analisis.
+
+---
+
+## 3.2 Module M02 — Market Intelligence
+
+### Objective
+
+Menganalisis kondisi pasar, struktur industri, permintaan, tren dan peluang pertumbuhan.
+
+### A. Market Research
+
+Implementasikan:
+
+- Primary Market Research
+- Secondary Market Research
+- Qualitative Research
+- Quantitative Research
+- Exploratory Research
+- Descriptive Research
+- Causal Research
+
+Fitur:
+
+- Research Objective Generator
+- Research Question Builder
+- Survey Generator
+- Interview Guide Generator
+- Research Data Input
+- Research Result Analyzer
+- Research Insight Generator
+
+AI harus dapat menganalisis data penelitian yang dimasukkan pengguna.
+
+Jangan mengklaim telah melakukan survei atau penelitian lapangan jika tidak ada data aktual.
+
+### B. TAM SAM SOM Analysis
+
+Implementasikan:
+
+- Total Addressable Market
+- Serviceable Available Market
+- Serviceable Obtainable Market
+
+Metode:
+
+- Top-Down Approach
+- Bottom-Up Approach
+
+Fitur:
+
+- Market Size Calculator
+- Market Penetration Analysis
+- Market Share Estimation
+- Revenue Opportunity Estimation
+- Market Growth Projection
+
+Setiap perhitungan harus menampilkan formula, input, asumsi dan sumber.
+
+### C. PESTEL Analysis
+
+Analisis:
+
+- Political
+- Economic
+- Social
+- Technological
+- Environmental
+- Legal
+
+Setiap faktor harus memiliki:
+
+- Description
+- Evidence
+- Market Impact
+- Business Impact
+- Opportunity
+- Threat
+- Strategic Implication
+
+### D. Porter's Five Forces
+
+Analisis:
+
+- Competitive Rivalry
+- Threat of New Entrants
+- Bargaining Power of Suppliers
+- Bargaining Power of Buyers
+- Threat of Substitutes
+
+Berikan intensity score dan penjelasan metodologinya.
+
+### E. Market Trend Analysis
+
+Fitur:
+
+- Emerging Trend Detection
+- Consumer Trend Analysis
+- Industry Growth Analysis
+- Demand Pattern Analysis
+- Seasonality Analysis
+- Trend Impact Assessment
+
+Pisahkan tren yang didukung data dengan hipotesis AI.
+
+### F. Market Opportunity Analysis
+
+Analisis:
+
+- Market Attractiveness
+- Market Growth
+- Demand-Supply Gap
+- Unmet Customer Needs
+- Market Accessibility
+- Market Profitability
+- Growth Potential
+
+### G. SWOT Analysis
+
+Analisis:
+
+- Strengths
+- Weaknesses
+- Opportunities
+- Threats
+
+### H. TOWS Matrix
+
+Generate:
+
+- SO Strategy
+- WO Strategy
+- ST Strategy
+- WT Strategy
+
+Setiap strategi harus diturunkan dari faktor SWOT yang relevan.
+
+### I. Market Intelligence Report
+
+Gabungkan seluruh hasil menjadi satu laporan:
+
+- Market Overview
+- Industry Analysis
+- Market Size
+- External Environment
+- Competitive Forces
+- Market Trends
+- Market Opportunities
+- SWOT
+- TOWS
+- Strategic Implications
+
+### Expected Output
+
+Market Intelligence Report, Market Opportunity Assessment dan Market Attractiveness Score.
+
+---
+
+## 3.3 Module M03 — Customer Intelligence
+
+### Objective
+
+Memahami kebutuhan, karakteristik, motivasi dan perilaku pelanggan.
+
+### A. Customer Segmentation
+
+Framework:
+
+- Demographic Segmentation
+- Geographic Segmentation
+- Psychographic Segmentation
+- Behavioral Segmentation
+- Firmographic Segmentation
+- Needs-Based Segmentation
+- Value-Based Segmentation
+
+Fitur:
+
+- AI Segment Generator
+- Segment Comparison
+- Segment Attractiveness Score
+- Segment Profitability
+- Segment Prioritization
+
+### B. Customer Persona Builder
+
+Setiap persona memiliki:
+
+- Persona Name
+- Demographics
+- Geographic Context
+- Lifestyle
+- Customer Goals
+- Needs
+- Pain Points
+- Buying Motivation
+- Purchase Behavior
+- Price Sensitivity
+- Preferred Channels
+- Buying Objections
+- Decision Criteria
+- Brand Preferences
+
+Tambahkan Persona Comparison dan Persona Editing.
+
+Bedakan persona berdasarkan data aktual dan persona hipotetis hasil AI.
+
+### C. Jobs To Be Done
+
+Analisis:
+
+- Functional Jobs
+- Emotional Jobs
+- Social Jobs
+- Desired Outcomes
+- Purchase Triggers
+- Switching Motivation
+
+AI harus menjelaskan kebutuhan mendasar yang ingin diselesaikan pelanggan.
+
+### D. Customer Journey Mapping
+
+Tahapan:
+
+1. Awareness
+2. Consideration
+3. Evaluation
+4. Purchase
+5. Onboarding
+6. Retention
+7. Advocacy
+
+Setiap tahapan memiliki:
+
+- Customer Activities
+- Touchpoints
+- Customer Questions
+- Customer Pain Points
+- Emotional State
+- Conversion Barriers
+- Marketing Opportunities
+
+Sediakan visual journey map yang dapat diedit.
+
+### E. Customer Value Analysis
+
+Implementasikan:
+
+- Customer Lifetime Value
+- Customer Acquisition Cost
+- Customer Profitability
+- Average Order Value
+- Repeat Purchase Rate
+- Retention Rate
+- Churn Rate
+
+Gunakan Python untuk formula dan perhitungan.
+
+### F. Voice of Customer Analysis
+
+Fitur:
+
+- Customer Feedback Input
+- Review Analysis
+- Sentiment Analysis
+- Complaint Classification
+- Pain Point Extraction
+- Customer Satisfaction Insight
+
+AI harus dapat mengelompokkan masukan pelanggan berdasarkan tema dan prioritas.
+
+### G. Customer Buying Behavior
+
+Analisis:
+
+- Consumer Decision Process
+- Purchase Motivation
+- Purchase Triggers
+- Purchase Barriers
+- Perceived Risk
+- Social Proof
+- Psychological Pricing Response
+
+### H. Customer Intelligence Report
+
+Gabungkan hasil menjadi:
+
+- Customer Overview
+- Segmentation Analysis
+- Persona Library
+- Jobs To Be Done
+- Customer Journey
+- Customer Value Analysis
+- Voice of Customer
+- Buying Behavior
+- Customer Opportunity
+
+### Expected Output
+
+Customer Intelligence Profile, Customer Segment Map, Persona Library dan Customer Journey Map.
+
+---
+
+## 3.4 Module M04 — Competitive Intelligence
+
+### Objective
+
+Mengidentifikasi posisi bisnis dalam persaingan dan menemukan keunggulan kompetitif yang dapat dikembangkan.
+
+### A. Competitor Identification
+
+Klasifikasi:
+
+- Direct Competitors
+- Indirect Competitors
+- Substitute Competitors
+- Emerging Competitors
+
+Sediakan input manual dan external research apabila sumber tersedia.
+
+### B. Competitor Profiling
+
+Analisis:
+
+- Company Overview
+- Business Model
+- Product Portfolio
+- Pricing Strategy
+- Target Customer
+- Value Proposition
+- Brand Positioning
+- Distribution
+- Promotion
+- Digital Presence
+
+### C. Competitive Benchmarking
+
+Bandingkan:
+
+- Product Quality
+- Price Competitiveness
+- Product Variety
+- Customer Experience
+- Brand Strength
+- Distribution Reach
+- Digital Presence
+- Promotional Strategy
+
+Sediakan comparative scoring matrix.
+
+### D. Competitor SWOT Analysis
+
+AI menyusun SWOT setiap kompetitor berdasarkan informasi yang tersedia.
+
+Jangan mengarang kelemahan atau kondisi internal kompetitor yang tidak dapat diverifikasi.
+
+### E. Strategic Group Mapping
+
+Visualisasikan kelompok kompetitor berdasarkan dimensi persaingan yang dipilih.
+
+Contoh:
+
+- Price vs Quality
+- Brand Strength vs Market Reach
+- Product Variety vs Specialization
+
+### F. Perceptual Mapping
+
+Memvisualisasikan posisi brand berdasarkan persepsi dan atribut yang relevan.
+
+### G. Competitive Monitoring
+
+Fitur:
+
+- Competitor Price Monitoring
+- Product Launch Tracking
+- Promotion Tracking
+- Positioning Change Detection
+- Competitor Content Monitoring
+- Digital Presence Monitoring
+
+Gunakan external data integration jika tersedia. Jika tidak, sediakan manual update dan import.
+
+### H. Competitive Intelligence Report
+
+Gabungkan:
+
+- Competitor Overview
+- Competitor Profile
+- Benchmarking
+- SWOT
+- Strategic Group Mapping
+- Perceptual Mapping
+- Competitive Advantage
+- Market Position
+- Strategic Implications
+
+### Expected Output
+
+Competitive Intelligence Report, Competitive Benchmarking Matrix dan Positioning Map.
+
+---
+
+# PART 4 — PHASE 3
+# MARKETING STRATEGY & FRAMEWORK DEVELOPMENT
+
+## 4.1 Phase Objective
+
+Mengubah seluruh hasil intelligence menjadi marketing strategy yang lengkap dan dapat diterapkan.
+
+Seluruh framework harus menggunakan data dari Phase 1 dan Phase 2.
+
+Sistem tidak boleh menghasilkan STP, pricing atau positioning tanpa mempertimbangkan hasil market, customer dan competitor analysis yang sudah tersedia.
+
+---
+
+## 4.2 Module M05 — Marketing Strategy Framework
+
+### A. STP Framework
+
+#### Segmentation
+
+Menggunakan hasil Customer Intelligence.
+
+#### Targeting
+
+Menilai segmen berdasarkan:
+
+- Segment Size
+- Growth Potential
+- Profitability
+- Accessibility
+- Competitive Intensity
+- Strategic Fit
+- Business Capability
+
+Implementasikan segment attractiveness scoring.
+
+#### Positioning
+
+Menentukan posisi produk dalam benak pelanggan.
+
+Fitur:
+
+- Positioning Statement Generator
+- Positioning Strategy Comparison
+- Competitive Positioning Analysis
+- Perceptual Map Integration
+- Differentiation Assessment
+
+Output positioning statement harus mempunyai target audience, category, point of difference dan supporting reason to believe.
+
+### B. Value Proposition Canvas
+
+Implementasikan:
+
+Customer Profile:
+- Customer Jobs
+- Customer Pains
+- Customer Gains
+
+Value Map:
+- Products & Services
+- Pain Relievers
+- Gain Creators
+
+AI harus menganalisis kesesuaian antara kebutuhan pelanggan dan nilai yang ditawarkan.
+
+### C. Unique Selling Proposition
+
+Fitur:
+
+- USP Generator
+- Product Differentiation
+- Competitive Advantage Analysis
+- Value Proposition Comparison
+- USP Validation
+
+### D. Ansoff Matrix
+
+Generate:
+
+- Market Penetration
+- Market Development
+- Product Development
+- Diversification
+
+Setiap alternatif harus memiliki:
+
+- Growth Opportunity
+- Required Resources
+- Expected Impact
+- Implementation Complexity
+- Risk
+- Strategic Fit
+
+### E. Porter's Generic Strategies
+
+Implementasikan:
+
+- Cost Leadership
+- Differentiation
+- Focused Cost Leadership
+- Focused Differentiation
+
+AI harus menjelaskan strategi yang paling sesuai dengan kemampuan dan posisi bisnis.
+
+### F. Blue Ocean Strategy
+
+Implementasikan:
+
+- Strategy Canvas
+- Eliminate
+- Reduce
+- Raise
+- Create
+- Value Innovation
+- Uncontested Market Opportunity
+
+Sediakan visual Four Actions Framework.
+
+### G. Growth Strategy Framework
+
+Analisis:
+
+- Customer Acquisition
+- Customer Retention
+- Revenue Expansion
+- Market Expansion
+- Product Expansion
+- Referral Strategy
+- Growth Loops
+- Customer Lifetime Value Expansion
+
+### H. Strategic Prioritization
+
+Gunakan weighted scoring dengan kriteria:
+
+- Business Impact
+- Market Opportunity
+- Financial Feasibility
+- Implementation Complexity
+- Risk
+- Time to Value
+- Strategic Alignment
+
+Bobot harus dapat diubah pengguna.
+
+### I. Marketing Strategy Master Report
+
+Gabungkan:
+
+- Market Intelligence Summary
+- Customer Intelligence Summary
+- Competitive Intelligence Summary
+- STP
+- Value Proposition
+- USP
+- Growth Strategy
+- Competitive Strategy
+- Strategic Priorities
+- Implementation Roadmap
+
+### Expected Output
+
+Complete Marketing Strategy Blueprint.
+
+---
+
+## 4.3 Module M06 — Marketing Mix & Growth Strategy
+
+### A. Marketing Mix 4P
+
+#### Product
+
+- Product Strategy
+- Product Differentiation
+- Product Portfolio
+- Product Bundling
+- Product Lifecycle
+- Product-Market Fit
+
+#### Price
+
+- Cost-Based Pricing
+- Value-Based Pricing
+- Competition-Based Pricing
+- Penetration Pricing
+- Price Skimming
+- Premium Pricing
+- Psychological Pricing
+- Dynamic Pricing
+
+#### Place
+
+- Direct Distribution
+- Indirect Distribution
+- Omnichannel
+- Channel Partner
+- Market Coverage
+
+#### Promotion
+
+- Advertising
+- Sales Promotion
+- Public Relations
+- Personal Selling
+- Direct Marketing
+- Digital Promotion
+
+### B. Extended Marketing Mix 7P
+
+Tambahkan:
+
+- People
+- Process
+- Physical Evidence
+
+Setiap P harus memiliki strategic objective, current condition, recommendation dan KPI.
+
+### C. Product Strategy
+
+Implementasikan:
+
+- Product Portfolio Strategy
+- Product Differentiation
+- Product Bundling
+- Product Lifecycle Management
+- New Product Development
+- Product-Market Fit Assessment
+
+### D. Pricing Strategy
+
+Fitur:
+
+- Price Strategy Generator
+- Price Comparison
+- Margin Calculation
+- Price Scenario Analysis
+- Price Elasticity Estimation
+- Contribution Margin
+- Break-Even Analysis
+
+Jangan mengklaim price elasticity sebagai nilai aktual tanpa data yang memadai.
+
+### E. Distribution Strategy
+
+Analisis:
+
+- Direct vs Indirect
+- Online vs Offline
+- Omnichannel
+- Channel Partner
+- Geographic Coverage
+- Distribution Efficiency
+
+### F. Promotion Strategy
+
+Rancang kombinasi promosi sesuai target pelanggan dan objective bisnis.
+
+### G. Growth Marketing
+
+Implementasikan:
+
+- AARRR Pirate Metrics
+- Growth Loops
+- Referral Marketing
+- Viral Growth
+- Product-Led Growth
+- Conversion Rate Optimization
+
+### H. Marketing Funnel Optimization
+
+Tahapan:
+
+- Awareness
+- Interest
+- Consideration
+- Conversion
+- Retention
+- Advocacy
+
+Setiap tahapan harus memiliki KPI, conversion barrier dan optimization recommendation.
+
+### Expected Output
+
+Marketing Mix Blueprint dan Growth Strategy Roadmap.
+
+---
+
+## 4.4 Module M07 — Brand & Communication Strategy
+
+### A. Brand Strategy
+
+Implementasikan:
+
+- Brand Purpose
+- Brand Vision
+- Brand Mission
+- Brand Values
+- Brand Personality
+- Brand Archetype
+- Brand Promise
+- Brand Identity
+
+### B. Brand Positioning
+
+Analisis:
+
+- Brand Differentiation
+- Brand Perception
+- Brand Association
+- Competitive Brand Position
+- Brand Equity
+
+### C. Brand Messaging Framework
+
+Generate:
+
+- Core Message
+- Brand Narrative
+- Brand Story
+- Key Messages
+- Supporting Messages
+- Proof Points
+- Communication Pillars
+
+### D. Tone of Voice
+
+Pengaturan:
+
+- Brand Voice
+- Communication Style
+- Language Guidelines
+- Messaging Consistency
+- Audience Adaptation
+
+### E. Integrated Marketing Communication
+
+Implementasikan:
+
+- Advertising
+- Public Relations
+- Sales Promotion
+- Direct Marketing
+- Digital Communication
+- Influencer Communication
+
+### F. Brand Performance Framework
+
+KPI:
+
+- Brand Awareness
+- Brand Recall
+- Brand Recognition
+- Brand Sentiment
+- Brand Preference
+- Brand Loyalty
+
+### Expected Output
+
+Brand Strategy Book dan Integrated Communication Blueprint.
+
+---
+
+## 4.5 Module M08 — Digital Marketing & Channel Strategy
+
+### A. Digital Channel Assessment
+
+Evaluasi:
+
+- Website
+- SEO
+- Search Engine Marketing
+- Social Media
+- Email Marketing
+- Content Marketing
+- Influencer Marketing
+- Affiliate Marketing
+- Marketplace
+- Paid Advertising
+
+### B. SEO Strategy
+
+Implementasikan:
+
+- Keyword Research
+- Search Intent Analysis
+- Competitor SEO Analysis
+- On-Page SEO
+- Technical SEO
+- Off-Page SEO
+- Content Clusters
+- SEO Content Roadmap
+
+### C. Social Media Strategy
+
+Implementasikan:
+
+- Platform Selection
+- Audience Analysis
+- Content Pillars
+- Posting Strategy
+- Engagement Strategy
+- Community Building
+
+### D. Content Marketing Strategy
+
+Implementasikan:
+
+- Content Strategy
+- Content Funnel
+- Content Pillars
+- Editorial Calendar
+- Content Distribution
+- Content Repurposing
+- Content Performance
+
+### E. Paid Advertising Strategy
+
+Implementasikan:
+
+- Google Ads
+- Meta Ads
+- TikTok Ads
+- YouTube Ads
+- Retargeting
+- Lookalike Audience
+- Campaign Structure
+- Audience Targeting
+
+### F. Channel Mix Optimization
+
+Evaluasi channel berdasarkan:
+
+- Reach
+- Engagement
+- Traffic
+- Conversion
+- CAC
+- ROAS
+- Retention Contribution
+
+### G. Digital Channel Recommendation
+
+AI memberikan:
+
+- Recommended Channels
+- Strategic Rationale
+- Expected Audience Fit
+- Required Budget
+- Required Resources
+- Performance Metrics
+- Implementation Priorities
+
+### Expected Output
+
+Digital Marketing Strategy dan Omnichannel Marketing Plan.
+
+---
+
+# PART 5 — PHASE 4
+# CAMPAIGN PLANNING, FINANCIAL PLANNING & MARKETING ANALYTICS
+
+## 5.1 Phase Objective
+
+Menerjemahkan seluruh marketing strategy menjadi rencana operasional yang dapat dijalankan dan diukur.
+
+Phase ini harus menghubungkan strategi dengan campaign, budget, KPI dan performance.
+
+---
+
+## 5.2 Module M09 — Campaign Planning & Execution
+
+### A. Campaign Strategy Builder
+
+Input:
+
+- Campaign Name
+- Campaign Objective
+- Target Audience
+- Marketing Objective
+- Related Strategy
+- Product
+- Budget
+- Timeline
+
+AI menghasilkan:
+
+- Campaign Concept
+- Campaign Theme
+- Customer Insight
+- Key Message
+- Offer Strategy
+- Creative Direction
+- Channel Recommendation
+- Campaign KPI
+
+### B. Campaign Brief Generator
+
+Setiap campaign harus menghasilkan dokumen:
+
+1. Background
+2. Business Objective
+3. Marketing Objective
+4. Campaign Objective
+5. Target Audience
+6. Customer Insight
+7. Value Proposition
+8. Key Message
+9. Creative Direction
+10. Channel Strategy
+11. Budget
+12. KPI
+13. Timeline
+14. Risk
+15. Success Criteria
+
+### C. Campaign Calendar
+
+Fitur:
+
+- Annual Campaign Calendar
+- Quarterly Campaign Calendar
+- Monthly Campaign Calendar
+- Weekly Campaign Schedule
+- Content Publishing Schedule
+- Campaign Milestones
+
+Sediakan Calendar View dan List View.
+
+### D. AI Content Studio
+
+Generate:
+
+- Social Media Copywriting
+- Advertising Copy
+- Landing Page Copy
+- Email Campaign
+- Blog Article
+- Product Description
+- Promotional Headline
+- Call to Action
+- Content Variations
+
+Setiap konten harus mengikuti brand voice dan campaign objective.
+
+### E. Creative Brief & Asset Planning
+
+Fitur:
+
+- Creative Direction
+- Visual Concept
+- Ad Variation
+- Creative Testing
+- Brand Consistency Check
+- Creative Asset Management
+
+### F. Campaign Workflow
+
+Implementasikan:
+
+- Task Management
+- Task Assignment
+- Task Dependencies
+- Approval Workflow
+- Campaign Status
+- Execution Checklist
+- Campaign Documentation
+
+Status:
+
+- Draft
+- Planned
+- In Review
+- Approved
+- Scheduled
+- Active
+- Completed
+- Cancelled
+
+### G. A/B Testing Framework
+
+Fitur:
+
+- Hypothesis Builder
+- Variant Generator
+- Control Group
+- Treatment Group
+- Test Objective
+- Sample Size Estimation
+- Success Criteria
+- Test Duration
+- Result Evaluation
+
+Gunakan metode statistik yang sesuai untuk mengevaluasi hasil eksperimen.
+
+### H. Campaign Execution Tracker
+
+Setiap campaign memiliki:
+
+- Planned Budget
+- Actual Budget
+- Planned Reach
+- Actual Reach
+- Planned Leads
+- Actual Leads
+- Planned Conversion
+- Actual Conversion
+- Planned Revenue
+- Actual Revenue
+- Campaign Status
+
+### Expected Output
+
+Campaign Brief, Campaign Execution Plan dan Campaign Performance Dataset.
+
+---
+
+## 5.3 Module M10 — Marketing Budget & Resource Planning
+
+### A. Marketing Budget Planner
+
+Implementasikan:
+
+- Annual Marketing Budget
+- Quarterly Marketing Budget
+- Monthly Marketing Budget
+- Campaign Budget
+- Channel Budget
+- Content Production Budget
+- Agency and Vendor Budget
+
+### B. Budget Allocation
+
+AI memberikan rekomendasi alokasi berdasarkan:
+
+- Marketing Objectives
+- Target Audience
+- Channel Performance
+- CAC
+- ROAS
+- Expected Return
+- Risk
+- Budget Constraints
+
+### C. Marketing Financial Model
+
+Implementasikan kalkulasi:
+
+#### Customer Acquisition Cost
+
+CAC = Total Acquisition Cost / New Customers Acquired
+
+#### Customer Lifetime Value
+
+Sediakan model CLV berdasarkan jenis bisnis dan ketersediaan data.
+
+Untuk model sederhana berbasis transaksi:
+
+CLV = Average Order Value × Purchase Frequency × Customer Lifespan × Gross Margin
+
+Jelaskan asumsi dan keterbatasan formula yang digunakan.
+
+#### Return on Marketing Investment
+
+ROMI = (Incremental Gross Profit - Marketing Investment) / Marketing Investment × 100%
+
+Pisahkan ROMI dari ROI umum dan jangan menggunakan revenue sebagai pengganti profit tanpa penjelasan.
+
+#### Return on Ad Spend
+
+ROAS = Attributed Revenue / Advertising Spend
+
+#### Cost Per Acquisition
+
+CPA = Advertising Spend / Conversions
+
+#### Cost Per Click
+
+CPC = Advertising Spend / Clicks
+
+#### Cost Per Mille
+
+CPM = Advertising Spend / Impressions × 1000
+
+#### Average Order Value
+
+AOV = Total Revenue / Number of Orders
+
+#### Conversion Rate
+
+Conversion Rate = Conversions / Eligible Visitors or Leads × 100%
+
+Denominator harus disesuaikan dengan definisi conversion yang dipilih.
+
+#### Break-Even ROAS
+
+Break-Even ROAS = 1 / Contribution Margin Ratio
+
+Gunakan contribution margin yang relevan dan jelaskan asumsi biaya yang sudah dimasukkan.
+
+### D. Resource Planning
+
+Implementasikan:
+
+- Human Resources
+- Creative Resources
+- Channel Resources
+- Technology Resources
+- Agency Costs
+- Vendor Costs
+- Operational Requirements
+
+### E. Marketing Budget Forecast
+
+Buat skenario:
+
+- Best Case
+- Base Case
+- Worst Case
+
+Fitur:
+
+- Budget Forecast
+- Budget Variance
+- Forecast vs Actual
+- Financial Impact
+- Budget Sensitivity
+
+### F. Budget Approval Workflow
+
+- Budget Draft
+- Submitted
+- Under Review
+- Approved
+- Rejected
+- Revised
+
+### Expected Output
+
+Marketing Financial Plan, Budget Allocation Plan dan Resource Planning Report.
+
+---
+
+## 5.4 Module M11 — Marketing Performance Analytics
+
+### A. Marketing KPI Framework
+
+Buat KPI berdasarkan kategori:
+
+#### Awareness
+
+- Reach
+- Impressions
+- Brand Awareness
+- Brand Recall
+
+#### Engagement
+
+- CTR
+- Engagement Rate
+- Video Completion Rate
+- Social Engagement
+
+#### Acquisition
+
+- Leads
+- CAC
+- CPA
+- Cost Per Lead
+
+#### Conversion
+
+- Conversion Rate
+- Number of Customers
+- Sales Conversion
+
+#### Revenue
+
+- Revenue
+- AOV
+- ROAS
+- ROMI
+- Contribution Margin
+
+#### Retention
+
+- Retention Rate
+- Churn Rate
+- Repeat Purchase Rate
+
+#### Loyalty
+
+- CLV
+- Referral Rate
+- Customer Satisfaction
+
+Setiap KPI mempunyai:
+
+- KPI Name
+- Definition
+- Formula
+- Unit
+- Baseline
+- Target
+- Actual
+- Measurement Frequency
+- Data Source
+- Responsible Owner
+
+### B. Campaign Analytics
+
+Analisis:
+
+- Campaign Performance
+- Channel Performance
+- Creative Performance
+- Audience Performance
+- Funnel Performance
+- Budget Efficiency
+
+### C. Marketing Attribution
+
+Implementasikan:
+
+- First-Touch Attribution
+- Last-Touch Attribution
+- Linear Attribution
+- Position-Based Attribution
+- Time-Decay Attribution
+- Data-Driven Attribution
+
+Jelaskan bahwa attribution model merupakan pendekatan alokasi kredit konversi dan bukan bukti kausalitas secara otomatis.
+
+### D. Funnel Analytics
+
+Visualisasikan:
+
+- Awareness
+- Interest
+- Consideration
+- Conversion
+- Retention
+- Advocacy
+
+Identifikasi:
+
+- Funnel Drop-Off
+- Conversion Bottleneck
+- Customer Acquisition Gap
+- Retention Gap
+
+### E. Cohort Analysis
+
+Analisis pelanggan berdasarkan periode akuisisi.
+
+Fitur:
+
+- Cohort Creation
+- Retention Matrix
+- Repeat Purchase Analysis
+- Revenue by Cohort
+- Customer Lifecycle Analysis
+
+### F. Marketing ROI Analysis
+
+Analisis:
+
+- Marketing Investment
+- Attributed Revenue
+- Incremental Revenue
+- Gross Profit Contribution
+- Marketing Return
+- Budget Efficiency
+
+Bedakan attributed performance dan incremental impact.
+
+### G. AI Performance Diagnosis
+
+AI harus menjawab:
+
+1. Apa yang terjadi?
+2. Apakah hasil sesuai target?
+3. Mengapa hasil tersebut terjadi?
+4. Variabel apa yang memengaruhi performa?
+5. Bagian mana yang perlu diperbaiki?
+6. Apa tindakan yang sebaiknya dilakukan?
+7. Bagaimana cara mengukur perbaikannya?
+
+### H. Marketing Performance Dashboard
+
+Visualisasi:
+
+- KPI Cards
+- Revenue Trend
+- Conversion Trend
+- CAC Trend
+- ROAS Trend
+- Budget Utilization
+- Channel Comparison
+- Campaign Comparison
+- Funnel Visualization
+- Cohort Heatmap
+
+### I. Performance Report Generator
+
+Generate:
+
+- Daily Performance Report
+- Weekly Performance Report
+- Monthly Performance Report
+- Quarterly Performance Report
+- Campaign Performance Report
+- Executive Performance Summary
+
+### Expected Output
+
+Marketing Performance Dashboard, KPI Monitoring System dan AI Marketing Performance Report.
+
+---
+
+# PART 6 — CROSS-MODULE INTEGRATION ARCHITECTURE
+
+## 6.1 Unified Business Context
+
+Seluruh modul harus menggunakan satu sumber konteks bisnis.
+
+Jangan meminta pengguna memasukkan ulang informasi yang sudah tersedia.
+
+Gunakan project-level context service yang mengambil data sesuai kebutuhan setiap modul.
+
+Contoh:
+
+Business Profile
+    ↓
+Market Intelligence
+    ↓
+Customer Intelligence
+    ↓
+Competitive Intelligence
+    ↓
+Marketing Strategy
+    ↓
+Marketing Mix
+    ↓
+Brand & Digital Marketing
+    ↓
+Campaign Planning
+    ↓
+Budget Planning
+    ↓
+Performance Analytics
+
+## 6.2 Framework Dependency Rules
+
+Implementasikan dependency berikut.
+
+| Source Framework | Dependent Framework |
+|---|---|
+| Business Profile | All Modules |
+| Product Intelligence | Value Proposition, Pricing, Promotion |
+| Financial Context | Pricing, Budget, ROI |
+| Market Research | TAM SAM SOM, PESTEL, Opportunity |
+| Customer Segmentation | Targeting, Persona |
+| Customer Persona | Positioning, Messaging, Campaign |
+| Customer Journey | Channel Strategy, Funnel |
+| Competitor Analysis | Positioning, USP, Pricing |
+| SWOT | TOWS, Growth Strategy |
+| STP | Marketing Mix, Campaign |
+| Value Proposition | Product, Pricing, Messaging |
+| Brand Strategy | Content, Communication, Campaign |
+| Digital Channel Strategy | Campaign Planning |
+| Campaign Plan | Budget, KPI, Performance |
+| Marketing Budget | ROI, ROMI, Resource Planning |
+| Actual Performance | AI Diagnosis and Optimization |
+
+## 6.3 Framework Status Management
+
+Setiap framework memiliki status:
+
+- Not Started
+- Draft
+- Generating
+- Generated
+- Under Review
+- Approved
+- Needs Revision
+- Archived
+
+Status harus dikelola melalui backend.
+
+## 6.4 Cross-Framework Consistency Validation
+
+Ketika suatu framework berubah, sistem harus mendeteksi framework lain yang berpotensi terdampak.
+
+Contoh:
+
+Jika target audience berubah, sistem harus memberikan notifikasi bahwa persona, positioning, messaging, channel dan campaign mungkin perlu diperbarui.
+
+Jangan mengubah framework lain secara otomatis tanpa persetujuan pengguna.
+
+---
+
+# PART 7 — TECHNICAL SYSTEM ARCHITECTURE
+
+## 7.1 Recommended Technology Stack
+
+Frontend:
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+
+Backend:
+- Python
+- FastAPI
+- Pydantic
+- SQLAlchemy
+
+Database:
+- PostgreSQL
+- Supabase
+- pgvector
+
+AI:
+- Gemini API or configurable LLM provider
+- Prompt Management
+- Structured Output
+- RAG
+
+Analytics:
+- Python
+- Pandas
+- NumPy
+- SciPy
+- Scikit-learn where applicable
+
+Visualization:
+- Recharts
+- React Flow
+
+Background Processing:
+- Redis
+- Celery or equivalent worker system
+
+Storage:
+- Supabase Storage or compatible object storage
+
+Deployment:
+- Vercel for frontend
+- Persistent backend hosting for FastAPI
+- Managed PostgreSQL
+
+## 7.2 Application Architecture
+
+Use Modular Monolith as the initial architecture.
+
+Maintain clear separation between:
+
+- Frontend Application
+- API Layer
+- Business Services
+- AI Orchestration
+- Analytical Engine
+- Database Layer
+- File Storage
+- Background Workers
+
+Do not place business logic entirely inside frontend components.
+
+## 7.3 Suggested Project Structure
+
+```text
+marketingos/
+│
+├── frontend/
+│   ├── app/
+│   ├── components/
+│   ├── layouts/
+│   ├── features/
+│   │   ├── dashboard/
+│   │   ├── business/
+│   │   ├── market/
+│   │   ├── customer/
+│   │   ├── competitor/
+│   │   ├── strategy/
+│   │   ├── marketing-mix/
+│   │   ├── brand/
+│   │   ├── digital-marketing/
+│   │   ├── campaigns/
+│   │   ├── budget/
+│   │   └── analytics/
+│   ├── hooks/
+│   ├── services/
+│   ├── types/
+│   └── lib/
+│
+├── backend/
+│   ├── app/
+│   │   ├── core/
+│   │   ├── auth/
+│   │   ├── workspaces/
+│   │   ├── projects/
+│   │   ├── business/
+│   │   ├── market_intelligence/
+│   │   ├── customer_intelligence/
+│   │   ├── competitive_intelligence/
+│   │   ├── marketing_strategy/
+│   │   ├── marketing_mix/
+│   │   ├── brand_strategy/
+│   │   ├── digital_marketing/
+│   │   ├── campaigns/
+│   │   ├── budget/
+│   │   ├── analytics/
+│   │   ├── ai_engine/
+│   │   └── reporting/
+│   │
+│   ├── integrations/
+│   ├── workers/
+│   ├── migrations/
+│   ├── tests/
+│   └── main.py
+│
+├── shared/
+│   ├── schemas/
+│   ├── constants/
+│   └── contracts/
+│
+├── docs/
+├── infrastructure/
+└── README.md
+```
+
+Adapt the structure to the existing repository if development is being performed on an existing application.
+
+---
+
+# PART 8 — DATABASE DESIGN & SINGLE SOURCE OF TRUTH
+
+## 8.1 Core Database Entities
+
+Implement at minimum:
+
+### Identity and Workspace
+
+- users
+- workspaces
+- workspace_members
+- projects
+- project_members
+
+### Business Foundation
+
+- businesses
+- business_profiles
+- business_models
+- products
+- product_costs
+- business_financials
+- business_objectives
+- business_assumptions
+- data_sources
+- uploaded_documents
+
+### Market Intelligence
+
+- market_research
+- market_size_models
+- pestel_analyses
+- five_forces_analyses
+- market_trends
+- market_opportunities
+- swot_analyses
+- tows_strategies
+
+### Customer Intelligence
+
+- customer_segments
+- customer_personas
+- jobs_to_be_done
+- customer_journeys
+- customer_feedback
+- customer_metrics
+
+### Competitive Intelligence
+
+- competitors
+- competitor_profiles
+- competitor_products
+- competitor_prices
+- competitor_benchmarks
+- competitor_swot
+- perceptual_maps
+
+### Marketing Strategy
+
+- marketing_frameworks
+- framework_outputs
+- framework_versions
+- framework_dependencies
+- marketing_strategies
+- strategy_recommendations
+- strategy_scores
+
+### Marketing Mix and Brand
+
+- marketing_mix
+- product_strategies
+- pricing_strategies
+- distribution_strategies
+- promotion_strategies
+- brand_profiles
+- brand_messages
+- digital_channel_strategies
+- content_strategies
+
+### Campaign and Budget
+
+- campaigns
+- campaign_briefs
+- campaign_tasks
+- campaign_assets
+- campaign_calendar
+- campaign_tests
+- marketing_budgets
+- budget_allocations
+- marketing_resources
+- budget_approvals
+
+### Analytics
+
+- marketing_kpis
+- kpi_targets
+- performance_records
+- campaign_metrics
+- attribution_records
+- customer_cohorts
+- analytics_reports
+
+### AI and Governance
+
+- ai_generations
+- ai_prompt_versions
+- ai_agent_runs
+- ai_validation_results
+- ai_usage_logs
+- audit_logs
+
+## 8.2 Data Integrity Requirements
+
+1. Use UUID primary keys.
+2. Apply foreign key constraints.
+3. Apply workspace-level data isolation.
+4. Use Row Level Security where supported.
+5. Maintain created_at and updated_at.
+6. Implement database migrations.
+7. Use transactions for multi-step writes.
+8. Store AI structured outputs in JSONB where appropriate.
+9. Use soft deletion for records requiring recovery.
+10. Preserve historical versions of approved frameworks.
+11. Store source references and assumptions.
+12. Separate actual metrics from forecast and simulation records.
+
+## 8.3 Persistent Storage
+
+PostgreSQL must be the authoritative source for business-critical application data.
+
+Do not use browser localStorage, React state or temporary in-memory storage as the primary data repository.
+
+Client-side storage may only be used for temporary interface preferences and non-critical caching.
+
+---
+
+# PART 9 — API AND SERVICE DESIGN
+
+Create REST API endpoints with consistent naming and validation.
+
+Suggested endpoint groups:
+
+```text
+/api/v1/auth
+/api/v1/workspaces
+/api/v1/projects
+/api/v1/business
+/api/v1/products
+/api/v1/business-financials
+/api/v1/business-objectives
+/api/v1/data-sources
+
+/api/v1/market-research
+/api/v1/market-size
+/api/v1/pestel
+/api/v1/five-forces
+/api/v1/market-trends
+/api/v1/market-opportunities
+/api/v1/swot
+/api/v1/tows
+
+/api/v1/customer-segments
+/api/v1/personas
+/api/v1/jobs-to-be-done
+/api/v1/customer-journeys
+/api/v1/customer-feedback
+
+/api/v1/competitors
+/api/v1/competitor-benchmarks
+/api/v1/competitor-swot
+
+/api/v1/frameworks
+/api/v1/frameworks/generate
+/api/v1/frameworks/regenerate
+/api/v1/frameworks/validate
+/api/v1/frameworks/versions
+
+/api/v1/marketing-strategy
+/api/v1/stp
+/api/v1/value-proposition
+/api/v1/usp
+/api/v1/ansoff
+/api/v1/blue-ocean
+
+/api/v1/marketing-mix
+/api/v1/brand
+/api/v1/digital-marketing
+
+/api/v1/campaigns
+/api/v1/campaigns/brief
+/api/v1/campaigns/tasks
+/api/v1/campaigns/calendar
+/api/v1/campaigns/testing
+
+/api/v1/budgets
+/api/v1/budget-allocations
+/api/v1/financial-calculations
+
+/api/v1/kpis
+/api/v1/performance
+/api/v1/attribution
+/api/v1/cohorts
+/api/v1/analytics
+
+/api/v1/ai/chat
+/api/v1/ai/generate
+/api/v1/ai/history
+
+/api/v1/reports
+```
+
+All endpoints must include:
+
+- Authentication
+- Authorization
+- Input Validation
+- Error Handling
+- Consistent Response Schema
+- Pagination where appropriate
+- Audit Logging where required
+
+Document all endpoints using OpenAPI.
+
+---
+
+# PART 10 — FRONTEND DESIGN & USER EXPERIENCE
+
+## 10.1 Design Direction
+
+Create a professional enterprise-grade marketing intelligence dashboard.
+
+Visual identity:
+
+- Primary Background: #0F1A2C
+- Secondary Background: #172A45
+- Surface: #1D304B
+- Accent: Electric Blue
+- Typography: Inter or DM Sans
+- Border: Subtle Slate
+- Charts: Recharts
+- Interactive Diagrams: React Flow
+
+Design should prioritize information hierarchy, readability, analytical clarity and operational usability.
+
+Avoid excessive decoration and unnecessary dashboard cards.
+
+## 10.2 Navigation Architecture
+
+```text
+MARKETINGOS
+
+OVERVIEW
+    Executive Dashboard
+    Strategic Insights
+    Priority Actions
+
+BUSINESS FOUNDATION
+    Business Profile
+    Business Model
+    Product Intelligence
+    Financial Context
+    Business Objectives
+    Data Repository
+    Assumption Register
+
+MARKET INTELLIGENCE
+    Market Research
+    TAM SAM SOM
+    PESTEL
+    Porter's Five Forces
+    Market Trends
+    Market Opportunities
+    SWOT & TOWS
+
+CUSTOMER INTELLIGENCE
+    Segmentation
+    Customer Personas
+    Jobs To Be Done
+    Customer Journey
+    Customer Value
+    Voice of Customer
+    Buying Behavior
+
+COMPETITIVE INTELLIGENCE
+    Competitor Profiles
+    Competitive Benchmarking
+    Competitor SWOT
+    Strategic Group Mapping
+    Perceptual Mapping
+
+MARKETING STRATEGY
+    STP
+    Value Proposition
+    USP
+    Ansoff Matrix
+    Porter's Generic Strategies
+    Blue Ocean Strategy
+    Growth Strategy
+    Strategic Prioritization
+
+MARKETING MIX
+    4P Framework
+    7P Framework
+    Product Strategy
+    Pricing Strategy
+    Distribution Strategy
+    Promotion Strategy
+
+BRAND & COMMUNICATION
+    Brand Strategy
+    Brand Positioning
+    Brand Messaging
+    Tone of Voice
+    Integrated Marketing Communication
+
+DIGITAL MARKETING
+    SEO Strategy
+    Social Media Strategy
+    Content Marketing
+    Paid Advertising
+    Channel Optimization
+
+CAMPAIGN MANAGEMENT
+    Campaign Builder
+    Campaign Brief
+    AI Content Studio
+    Campaign Calendar
+    Campaign Workflow
+    A/B Testing
+    Execution Tracker
+
+FINANCIAL PLANNING
+    Budget Planner
+    Budget Allocation
+    Marketing Financial Model
+    Resource Planning
+    Budget Forecast
+
+ANALYTICS
+    KPI Dashboard
+    Campaign Analytics
+    Funnel Analytics
+    Attribution
+    Cohort Analysis
+    ROI Analysis
+    AI Performance Diagnosis
+
+AI INTELLIGENCE
+    AI Marketing Consultant
+    Framework Generator
+    AI Research Assistant
+    Generation History
+
+REPORTING
+    Reports
+    Knowledge Base
+    Export Center
+
+SETTINGS
+    Workspace
+    Team
+    Permissions
+    AI Configuration
+    Data Management
+```
+
+## 10.3 Standard Framework Page Layout
+
+Setiap framework page harus mempunyai:
+
+### Header
+
+- Framework Name
+- Description
+- Project Context
+- Completion Status
+- Last Updated
+- Actions
+
+### Main Workspace
+
+- Framework Overview
+- Input Data
+- Analysis
+- Visualizations
+- AI Insights
+- Recommendations
+- Action Plan
+- KPI
+
+### AI Interaction Panel
+
+- Ask AI
+- Generate
+- Regenerate Section
+- Expand Explanation
+- Simplify
+- Challenge Analysis
+- Compare Versions
+
+### Footer Actions
+
+- Save
+- Approve
+- Export
+- Version History
+
+## 10.4 Interactive Visualization
+
+Gunakan visualisasi sesuai kebutuhan.
+
+- TAM SAM SOM: Nested Market Diagram
+- PESTEL: Six-Factor Analysis Cards
+- Five Forces: Industry Force Diagram
+- SWOT: Four-Quadrant Matrix
+- TOWS: Strategy Matrix
+- Customer Segmentation: Segment Map
+- Customer Journey: Journey Flow
+- Competitor Benchmark: Comparison Matrix
+- Perceptual Mapping: Scatter Plot
+- STP: Segmentation-to-Targeting Flow
+- Ansoff: 2x2 Matrix
+- Blue Ocean: Strategy Canvas
+- Marketing Mix: 4P/7P Framework
+- Campaign: Calendar and Workflow
+- Budget: Allocation Chart
+- Funnel: Conversion Funnel
+- Cohort: Retention Heatmap
+
+Visualizations must be interactive where editing or exploration adds real value.
+
+---
+
+# PART 11 — AI GENERATION AND PROMPT ENGINEERING
+
+## 11.1 Dedicated Prompt per Framework
+
+Do not use a single generic prompt for all marketing frameworks.
+
+Each framework must have:
+
+- System Instruction
+- Framework Methodology
+- Required Input Schema
+- Optional Input Schema
+- Context Retrieval
+- Analysis Instructions
+- Output Schema
+- Validation Rules
+- Evaluation Criteria
+
+## 11.2 Context Retrieval
+
+When generating a framework, retrieve only relevant information.
+
+Example:
+
+Generating Pricing Strategy:
+- Product Information
+- Product Cost
+- Current Selling Price
+- Customer Price Sensitivity
+- Competitor Pricing
+- Value Proposition
+- Business Objectives
+
+Do not pass unrelated documents into every AI request.
+
+## 11.3 Structured Output
+
+Use Pydantic models or equivalent schema validation.
+
+Every generated result must be parsed and validated before saving.
+
+If output is invalid:
+
+1. Attempt structured repair.
+2. Retry with validation feedback.
+3. Preserve the original failed response for debugging.
+4. Notify the user if generation cannot be completed.
+
+## 11.4 AI Generation Workflow
+
+```text
+USER REQUEST
+    ↓
+PROJECT CONTEXT RETRIEVAL
+    ↓
+INPUT VALIDATION
+    ↓
+FRAMEWORK CONFIGURATION
+    ↓
+AI ANALYSIS
+    ↓
+STRUCTURED OUTPUT
+    ↓
+SCHEMA VALIDATION
+    ↓
+BUSINESS CONSISTENCY CHECK
+    ↓
+SAVE TO DATABASE
+    ↓
+RENDER FRAMEWORK RESULT
+    ↓
+USER REVIEW
+```
+
+## 11.5 AI Hallucination Control
+
+AI must:
+
+- Never fabricate research findings.
+- Never invent competitor financial or operational data.
+- Never invent external references.
+- Clearly label estimates.
+- Clearly identify assumptions.
+- Explain when evidence is insufficient.
+- Ask for additional information when essential.
+- Distinguish actual performance from simulated outcomes.
+
+---
+
+# PART 12 — IMPLEMENTATION EXECUTION PROTOCOL
+
+Implement all four phases as one coordinated development program.
+
+Do not attempt to build every module simultaneously without validating dependencies.
+
+## PHASE 1 IMPLEMENTATION CHECKLIST
+
+### Foundation
+
+- [ ] Repository audit
+- [ ] System architecture
+- [ ] Authentication
+- [ ] Workspace management
+- [ ] Project management
+- [ ] PostgreSQL connection
+- [ ] Database migrations
+- [ ] Persistent file storage
+
+### Business Intelligence
+
+- [ ] Business Profile
+- [ ] Business Model Canvas
+- [ ] Product Intelligence
+- [ ] Financial Context
+- [ ] Business Objectives
+- [ ] Data Repository
+- [ ] Assumption Register
+- [ ] AI Business Understanding
+
+### AI Engine
+
+- [ ] AI Provider Integration
+- [ ] Prompt Management
+- [ ] Framework Generator
+- [ ] Structured Output
+- [ ] Output Validator
+- [ ] AI Insight Generator
+- [ ] AI Consultant
+- [ ] Generation History
+- [ ] Context Retrieval
+
+## PHASE 2 IMPLEMENTATION CHECKLIST
+
+### Market Intelligence
+
+- [ ] Market Research
+- [ ] Survey Generator
+- [ ] TAM SAM SOM
+- [ ] PESTEL
+- [ ] Five Forces
+- [ ] Market Trends
+- [ ] Market Opportunities
+- [ ] SWOT
+- [ ] TOWS
+- [ ] Market Intelligence Report
+
+### Customer Intelligence
+
+- [ ] Customer Segmentation
+- [ ] Persona Builder
+- [ ] Jobs To Be Done
+- [ ] Customer Journey
+- [ ] Customer Value Analysis
+- [ ] Voice of Customer
+- [ ] Buying Behavior
+- [ ] Customer Intelligence Report
+
+### Competitive Intelligence
+
+- [ ] Competitor Identification
+- [ ] Competitor Profiling
+- [ ] Competitive Benchmarking
+- [ ] Competitor SWOT
+- [ ] Strategic Group Mapping
+- [ ] Perceptual Mapping
+- [ ] Competitor Monitoring
+- [ ] Competitive Intelligence Report
+
+## PHASE 3 IMPLEMENTATION CHECKLIST
+
+### Marketing Strategy
+
+- [ ] STP
+- [ ] Value Proposition Canvas
+- [ ] USP
+- [ ] Ansoff Matrix
+- [ ] Porter's Generic Strategies
+- [ ] Blue Ocean Strategy
+- [ ] Growth Strategy
+- [ ] Strategic Prioritization
+- [ ] Marketing Strategy Report
+
+### Marketing Mix
+
+- [ ] 4P
+- [ ] 7P
+- [ ] Product Strategy
+- [ ] Pricing Strategy
+- [ ] Distribution Strategy
+- [ ] Promotion Strategy
+- [ ] Growth Marketing
+- [ ] Funnel Optimization
+
+### Brand Strategy
+
+- [ ] Brand Identity
+- [ ] Brand Positioning
+- [ ] Brand Messaging
+- [ ] Tone of Voice
+- [ ] Integrated Marketing Communication
+- [ ] Brand Performance
+
+### Digital Marketing
+
+- [ ] Digital Channel Assessment
+- [ ] SEO Strategy
+- [ ] Social Media Strategy
+- [ ] Content Marketing
+- [ ] Paid Advertising
+- [ ] Channel Mix Optimization
+
+## PHASE 4 IMPLEMENTATION CHECKLIST
+
+### Campaign Management
+
+- [ ] Campaign Strategy Builder
+- [ ] Campaign Brief Generator
+- [ ] Campaign Calendar
+- [ ] AI Content Studio
+- [ ] Creative Brief
+- [ ] Campaign Workflow
+- [ ] A/B Testing
+- [ ] Execution Tracker
+
+### Financial Planning
+
+- [ ] Budget Planner
+- [ ] Budget Allocation
+- [ ] CAC Calculator
+- [ ] CLV Calculator
+- [ ] ROI and ROMI Calculator
+- [ ] ROAS Calculator
+- [ ] CPA Calculator
+- [ ] CPC and CPM Calculator
+- [ ] AOV Calculator
+- [ ] Conversion Calculator
+- [ ] Break-Even ROAS
+- [ ] Resource Planning
+- [ ] Budget Forecast
+
+### Analytics
+
+- [ ] KPI Framework
+- [ ] Campaign Analytics
+- [ ] Channel Analytics
+- [ ] Attribution
+- [ ] Funnel Analytics
+- [ ] Cohort Analysis
+- [ ] Marketing ROI
+- [ ] AI Performance Diagnosis
+- [ ] Performance Dashboard
+- [ ] Report Generator
+
+---
+
+# PART 13 — TESTING, QUALITY ASSURANCE & ACCEPTANCE CRITERIA
+
+## 13.1 Functional Testing
+
+Verify every feature using actual application workflows.
+
+Test:
+- Create
+- Read
+- Update
+- Delete
+- Generate
+- Regenerate
+- Save
+- Approve
+- Export
+- Compare
+- Search
+- Filter
+
+## 13.2 Database Testing
+
+Verify:
+
+- Data persistence after refresh.
+- Data persistence after logout and login.
+- Workspace isolation.
+- Project isolation.
+- Foreign key integrity.
+- Transaction integrity.
+- Migration rollback procedures.
+- Backup and recovery.
+
+## 13.3 AI Testing
+
+Evaluate:
+
+- Context Accuracy
+- Framework Completeness
+- Methodology Compliance
+- Bahasa Indonesia Quality
+- Output Schema Validity
+- Hallucination
+- Recommendation Relevance
+- Source Traceability
+
+## 13.4 Calculation Testing
+
+Test formulas using known input and expected output.
+
+Include:
+
+- Zero values
+- Null values
+- Negative values where applicable
+- Division by zero
+- Missing denominators
+- Currency rounding
+- Percentage calculations
+- Extreme input values
+
+## 13.5 Integration Testing
+
+Verify:
+
+- Customer Segmentation flows into STP.
+- Competitor Analysis flows into Positioning.
+- Financial Context flows into Pricing.
+- Marketing Strategy flows into Campaign Planning.
+- Campaign Planning flows into Budget Planning.
+- Actual Performance flows into Analytics.
+- AI Context remains consistent across modules.
+
+## 13.6 UI/UX Testing
+
+Verify:
+
+- Desktop responsiveness.
+- Mobile responsiveness.
+- Sidebar navigation.
+- Loading states.
+- Empty states.
+- Error states.
+- Form validation.
+- Modal behavior.
+- Chart readability.
+- Long AI output rendering.
+- No overlapping or clipped components.
+
+## 13.7 Definition of Done
+
+A module is complete only when:
+
+1. Frontend is implemented.
+2. Backend service works.
+3. Database is integrated.
+4. Data persists.
+5. AI functionality works where applicable.
+6. Validation works.
+7. Error handling works.
+8. Authorization works.
+9. Integration tests pass.
+10. User workflow is functional.
+11. Documentation exists.
+
+A visually complete interface is not proof of functional completion.
+
+---
+
+# PART 14 — DEVELOPMENT RULES FOR AI CODING AGENT
+
+## 14.1 Initial Repository Audit
+
+Before modifying the project:
+
+1. Inspect all existing files.
+2. Identify the framework and architecture.
+3. Inspect package dependencies.
+4. Inspect environment configuration.
+5. Inspect database connectivity.
+6. Inspect authentication.
+7. Inspect existing API endpoints.
+8. Identify reusable components.
+9. Identify broken functionality.
+10. Identify technical debt.
+
+Do not replace an existing working architecture without a documented technical reason.
+
+## 14.2 Incremental Implementation
+
+Implement each phase through controlled development cycles.
+
+For every cycle:
+
+1. Inspect requirements.
+2. Define implementation scope.
+3. Design database changes.
+4. Implement backend.
+5. Implement frontend.
+6. Integrate AI where applicable.
+7. Run tests.
+8. Fix errors.
+9. Verify persistence.
+10. Update implementation documentation.
+
+## 14.3 No Fake Implementation
+
+Strictly prohibit:
+
+- Static buttons without actions.
+- Fake AI responses.
+- Mock dashboards presented as actual business performance.
+- Hardcoded business metrics.
+- Placeholder database operations.
+- Local-only persistence for critical data.
+- Broken navigation.
+- Unimplemented API contracts.
+- Unvalidated calculations.
+
+Temporary mock data may only be used in explicitly identified development fixtures and must never be confused with actual user data.
+
+## 14.4 Maintainability
+
+Use:
+
+- Reusable components.
+- Typed API contracts.
+- Centralized error handling.
+- Service-level business logic.
+- Modular AI prompts.
+- Database migrations.
+- Automated tests.
+- Environment-based configuration.
+- Consistent naming conventions.
+
+## 14.5 Progress Documentation
+
+Maintain:
+
+- IMPLEMENTATION_STATUS.md
+- ARCHITECTURE.md
+- DATABASE_SCHEMA.md
+- API_DOCUMENTATION.md
+- AI_PROMPT_REGISTRY.md
+- TESTING_REPORT.md
+- KNOWN_ISSUES.md
+- CHANGELOG.md
+
+Update the documents after each implementation milestone.
+
+---
+
+# PART 15 — FINAL PRODUCT ACCEPTANCE
+
+The integrated Phase 1–4 product is considered complete when users can perform the following end-to-end workflow.
+
+### WORKFLOW 1 — BUSINESS SETUP
+
+User creates an account, workspace, marketing project and enters business information.
+
+### WORKFLOW 2 — BUSINESS UNDERSTANDING
+
+AI analyzes business model, products, financial context and objectives.
+
+### WORKFLOW 3 — MARKET RESEARCH
+
+AI generates market intelligence using available data, research inputs and clearly identified assumptions.
+
+### WORKFLOW 4 — CUSTOMER ANALYSIS
+
+AI creates customer segments, personas, JTBD and customer journey maps.
+
+### WORKFLOW 5 — COMPETITIVE ANALYSIS
+
+AI analyzes competitors, benchmarking, SWOT and market positioning.
+
+### WORKFLOW 6 — MARKETING STRATEGY
+
+AI generates STP, value proposition, USP, growth strategy and strategic priorities.
+
+### WORKFLOW 7 — MARKETING MIX
+
+AI develops product, pricing, distribution and promotion strategies.
+
+### WORKFLOW 8 — BRAND & DIGITAL STRATEGY
+
+AI generates brand positioning, messaging, content strategy and digital channel recommendations.
+
+### WORKFLOW 9 — CAMPAIGN PLANNING
+
+AI converts the approved marketing strategy into campaign briefs, timelines, content plans and execution tasks.
+
+### WORKFLOW 10 — FINANCIAL PLANNING
+
+The system calculates budget allocation, CAC, CLV, ROAS, ROMI and resource requirements.
+
+### WORKFLOW 11 — PERFORMANCE ANALYTICS
+
+Users enter or import actual performance data and compare actual results against targets.
+
+### WORKFLOW 12 — AI PERFORMANCE DIAGNOSIS
+
+AI evaluates campaign performance, identifies gaps, explains potential root causes and recommends optimization actions.
+
+---
+
+# FINAL DEVELOPMENT COMMAND
+
+Begin by auditing the existing repository and comparing its current implementation against this master PRD.
+
+Then create a comprehensive implementation gap analysis covering:
+
+- Existing functionality
+- Missing functionality
+- Broken functionality
+- Database deficiencies
+- AI integration deficiencies
+- Architecture deficiencies
+- UI/UX deficiencies
+- Security deficiencies
+- Technical dependencies
+
+After the audit, establish the implementation sequence and start developing Phase 1.
+
+Do not stop at generating a plan or displaying a list of recommended changes.
+
+Implement actual functionality incrementally, validate each module and continue through Phase 4.
+
+Maintain this document as the master source of truth throughout development.
+
+The final deliverable must be a functional, persistent, integrated and production-oriented MarketingOS platform.
+
+**Build a complete marketing intelligence operating system, not merely an AI marketing content generator.**

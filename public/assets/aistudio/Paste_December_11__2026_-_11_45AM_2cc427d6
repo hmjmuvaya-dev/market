@@ -1,0 +1,3267 @@
+# MARKETINGOS
+# MASTER DEVELOPMENT PROMPT
+# PHASE 5–7
+## ADVANCED INTELLIGENCE, PREDICTIVE ANALYTICS & AUTONOMOUS MARKETING SYSTEM
+
+**Product:** MarketingOS  
+**Product Category:** AI-Powered Marketing Intelligence, Strategic Simulation & Decision Support Platform  
+**Development Scope:** Phase 5, Phase 6 and Phase 7  
+**Architecture:** Modular Full Stack Application with Integrated AI and Python Analytical Engine  
+**Development Method:** Repository Audit → Architecture Assessment → Incremental Implementation → Integration → Validation  
+**Primary Language:** Bahasa Indonesia  
+**Technical Terminology:** Preserve standard English technical and marketing terminology.
+
+---
+
+# PART 0 — MASTER DEVELOPMENT DIRECTIVE
+
+## 0.1 Product Context
+
+MarketingOS merupakan platform AI-powered Marketing Intelligence yang dirancang untuk membantu bisnis memahami pasar, pelanggan, kompetitor, mengembangkan strategi pemasaran, merancang campaign, mengevaluasi performa dan mengoptimalkan keputusan bisnis.
+
+Phase 0–4 telah menetapkan fondasi platform yang meliputi Business Intelligence Foundation, Market Intelligence, Customer Intelligence, Competitive Intelligence, Marketing Strategy, Marketing Mix, Brand Strategy, Digital Marketing, Campaign Planning, Budget Planning dan Marketing Performance Analytics.
+
+Phase 5–7 bertugas meningkatkan kemampuan MarketingOS dari platform marketing framework generator menjadi integrated marketing intelligence dan decision support ecosystem.
+
+Fokus pengembangan bukan menambah sebanyak mungkin menu, melainkan membangun hubungan fungsional antara data, framework, analytical engine, simulation engine, predictive model dan autonomous AI agents.
+
+Sistem harus mampu menjawab lima pertanyaan utama:
+
+1. Bagaimana pelanggan kemungkinan merespons strategi yang direncanakan?
+2. Bagaimana posisi bisnis berubah ketika kompetitor mengubah strategi?
+3. Apa yang terjadi jika variabel marketing dan kondisi bisnis berubah?
+4. Strategi mana yang paling layak dipilih berdasarkan tujuan, sumber daya dan risiko?
+5. Bagaimana AI membantu merencanakan, memonitor dan mengoptimalkan aktivitas marketing secara berkelanjutan?
+
+## 0.2 Mandatory Development Rules
+
+Seluruh instruksi berikut bersifat wajib.
+
+1. Lakukan repository audit sebelum mengubah kode.
+2. Jangan membangun ulang fitur Phase 0–4 apabila sudah tersedia dan berfungsi.
+3. Gunakan database yang sudah menjadi Single Source of Truth.
+4. Pertahankan kompatibilitas dengan database schema dan API yang sudah ada.
+5. Jangan membuat database terpisah untuk setiap modul.
+6. Seluruh modul harus menggunakan shared business context.
+7. Gunakan deterministic Python engine untuk perhitungan kuantitatif.
+8. Gunakan LLM untuk interpretasi, reasoning dan rekomendasi.
+9. Bedakan actual data, assumptions, predictions, hypotheses dan simulation results.
+10. Semua AI output harus menggunakan structured schema.
+11. Seluruh simulasi harus dapat direproduksi menggunakan parameter dan model version yang sama.
+12. Setiap rekomendasi harus memiliki penjelasan dan supporting evidence.
+13. Semua fitur harus terhubung dengan backend dan database.
+14. Jangan menggunakan mock data sebagai pengganti production functionality.
+15. Jangan mengklaim predictive accuracy tanpa validation dataset.
+16. Jangan melakukan external actions tanpa user approval.
+17. Jangan menghapus atau mengubah data penting secara destruktif.
+18. Setiap modul harus memiliki loading, empty, success dan error states.
+19. Semua halaman harus responsive dan memiliki UX yang konsisten.
+20. Seluruh pengembangan harus dilengkapi testing dan acceptance criteria.
+
+## 0.3 Global System Architecture
+
+Pertahankan arsitektur modular yang sudah digunakan oleh MarketingOS.
+
+```text
+MARKETINGOS
+│
+├── FRONTEND
+│   ├── Executive Dashboard
+│   ├── AI Customer War Room
+│   ├── Competitive Simulator
+│   ├── What-If Marketing Lab
+│   ├── Strategy Dependency Map
+│   ├── AI Strategic Decision Room
+│   ├── Marketing Digital Twin
+│   ├── Campaign Pre-Mortem
+│   ├── Market White Space Detector
+│   ├── Strategy Stress Testing
+│   ├── Marketing Resource Optimizer
+│   ├── Marketing Control Tower
+│   ├── Strategy Autopsy
+│   ├── Customer Prediction
+│   ├── Brand Perception Simulator
+│   ├── Autonomous Campaign Planner
+│   └── Reporting & Knowledge Center
+│
+├── BACKEND
+│   ├── API Gateway
+│   ├── Business Context Service
+│   ├── Framework Integration Service
+│   ├── Simulation Services
+│   ├── Decision Intelligence Service
+│   ├── Prediction Services
+│   ├── Agent Orchestration Service
+│   ├── Workflow Services
+│   └── Reporting Services
+│
+├── PYTHON ANALYTICS ENGINE
+│   ├── Financial Calculations
+│   ├── Scenario Simulation
+│   ├── Sensitivity Analysis
+│   ├── Optimization
+│   ├── Statistical Analysis
+│   ├── Forecasting
+│   ├── Predictive Modeling
+│   └── Model Evaluation
+│
+├── AI ORCHESTRATION
+│   ├── LLM Provider
+│   ├── Agent Registry
+│   ├── Prompt Management
+│   ├── Context Retrieval
+│   ├── Structured Output Validation
+│   └── AI Evaluation
+│
+├── DATA LAYER
+│   ├── PostgreSQL
+│   ├── Shared Business Context
+│   ├── Historical Data
+│   ├── Simulation Records
+│   ├── Model Registry
+│   ├── Knowledge Base
+│   └── Audit Logs
+│
+└── GOVERNANCE
+    ├── Authentication
+    ├── Authorization
+    ├── Approval Workflow
+    ├── Data Privacy
+    ├── Version Control
+    └── System Monitoring
+```
+
+---
+
+# PART 1 — PHASE 5
+# AI WAR ROOM & DECISION INTELLIGENCE
+
+## 1.1 PHASE OBJECTIVE
+
+Phase 5 bertujuan membangun kemampuan simulasi dan pengambilan keputusan strategis yang memungkinkan pengguna menguji berbagai alternatif marketing sebelum diterapkan.
+
+Pada tahap ini MarketingOS harus mampu mengubah hasil framework dari Phase 0–4 menjadi skenario yang dapat dibandingkan dan dievaluasi.
+
+Lima modul utama yang wajib dikembangkan:
+
+- M13 — AI Customer War Room
+- M14 — Competitive Strategy Simulator
+- M15 — What-If Marketing Lab
+- M16 — Strategy Dependency Map
+- M17 — AI Strategic Decision Room
+
+Seluruh modul harus terhubung satu sama lain melalui Shared Context dan Simulation Data Layer.
+
+---
+
+# M13 — AI CUSTOMER WAR ROOM
+
+## 1.2 PRODUCT OBJECTIVE
+
+Bangun AI Customer War Room sebagai ruang simulasi perilaku pelanggan virtual yang memungkinkan pengguna menguji berbagai alternatif strategi marketing berdasarkan karakteristik customer persona.
+
+Pengguna harus dapat mengetahui bagaimana pelanggan dengan motivasi, preferensi, sensitivitas harga dan perilaku berbeda kemungkinan merespons suatu penawaran.
+
+Fitur ini tidak boleh hanya menghasilkan percakapan dengan persona fiktif. Sistem harus memiliki persona structure, behavioral parameters, scenario engine, response evaluation dan comparative analysis.
+
+## 1.3 MODULE ARCHITECTURE
+
+### A. Synthetic Persona Generator
+
+Membangun persona pelanggan virtual berdasarkan data dari Customer Intelligence.
+
+Input:
+- Customer Segments
+- Customer Persona
+- Demographic Profile
+- Psychographic Profile
+- Behavioral Profile
+- Customer Needs
+- Pain Points
+- Buying Motivation
+- Price Sensitivity
+- Purchase History
+- Preferred Channels
+- Brand Preferences
+
+Fitur:
+
+1. Generate persona otomatis dari hasil Customer Segmentation.
+2. Membuat persona manual.
+3. Mengedit karakteristik persona.
+4. Membuat beberapa variasi persona dalam satu segmen.
+5. Membandingkan persona.
+6. Menyimpan persona sebagai reusable asset.
+7. Menghubungkan persona dengan project dan marketing framework.
+
+Setiap persona harus memiliki identitas konseptual dan parameter perilaku yang terstruktur.
+
+Contoh persona:
+
+**Persona A — Price-Sensitive Customer**
+
+- High Price Sensitivity
+- Moderate Brand Loyalty
+- High Promotion Responsiveness
+- Strong Value Orientation
+- Low Switching Cost
+
+**Persona B — Premium Customer**
+
+- Low Price Sensitivity
+- High Quality Expectation
+- High Brand Preference
+- Experience-Oriented
+- Strong Service Expectation
+
+**Persona C — Loyal Customer**
+
+- High Repeat Purchase Tendency
+- High Brand Familiarity
+- Moderate Price Sensitivity
+- High Switching Resistance
+
+Persona tersebut hanya merupakan contoh struktur. Parameter aktual harus mengikuti data dan asumsi pengguna.
+
+### B. Persona Behavioral Engine
+
+Bangun behavioral engine untuk mengelola karakteristik respons pelanggan.
+
+Parameter:
+
+- Price Sensitivity
+- Quality Preference
+- Brand Affinity
+- Promotion Responsiveness
+- Purchase Motivation
+- Perceived Risk
+- Convenience Preference
+- Purchase Frequency
+- Switching Tendency
+- Purchase Objection
+- Customer Loyalty
+
+Sediakan parameter adjustment agar pengguna dapat mengubah karakteristik persona.
+
+Gunakan normalized scoring dengan skala yang konsisten.
+
+Contoh:
+
+```json
+{
+  "persona_id": "persona_001",
+  "behavioral_parameters": {
+    "price_sensitivity": 0.85,
+    "brand_affinity": 0.45,
+    "quality_preference": 0.70,
+    "promotion_responsiveness": 0.90,
+    "switching_tendency": 0.75
+  }
+}
+```
+
+Nilai tersebut merupakan parameter model, bukan probabilitas pembelian aktual.
+
+### C. Marketing Message Testing
+
+Bangun fitur pengujian berbagai pesan marketing terhadap persona.
+
+Pengguna dapat memasukkan:
+
+- Campaign Headline
+- Marketing Message
+- Product Offer
+- Promotional Copy
+- Brand Communication
+- Advertising Creative Description
+- CTA
+- Pricing Offer
+
+AI menganalisis:
+
+1. Message Relevance
+2. Value Proposition Alignment
+3. Emotional Appeal
+4. Purchase Motivation
+5. Objection Trigger
+6. Brand Consistency
+7. Perceived Value
+8. Communication Clarity
+
+Output harus menjelaskan bagaimana pesan kemungkinan dipersepsikan oleh masing-masing persona.
+
+### D. Offer Response Simulator
+
+Sediakan simulasi alternatif penawaran.
+
+Contoh:
+
+- Discount 10%
+- Discount 20%
+- Buy One Get One
+- Free Shipping
+- Product Bundle
+- Premium Package
+- Loyalty Reward
+- Limited-Time Offer
+
+Sistem harus mampu membandingkan penawaran berdasarkan persona, bukan sekadar menyatakan bahwa satu promosi pasti menghasilkan konversi lebih tinggi.
+
+### E. Multi-Persona War Room
+
+Bangun interface untuk menguji satu campaign terhadap beberapa persona sekaligus.
+
+Fitur:
+
+- Multi-Persona Selection
+- Scenario Configuration
+- Offer Comparison
+- Message Comparison
+- Response Matrix
+- Persona Insight
+- Objection Analysis
+- Strategic Recommendation
+
+Visualisasi yang wajib tersedia:
+
+1. Persona Comparison Matrix
+2. Message Response Matrix
+3. Offer Attractiveness Chart
+4. Customer Objection Distribution
+5. Persona Preference Radar
+6. Scenario Comparison
+
+### F. Persona Response Analysis
+
+Setiap simulasi harus menghasilkan:
+
+- Persona Profile
+- Scenario Description
+- Expected Customer Reaction
+- Positive Response Drivers
+- Negative Response Drivers
+- Purchase Objections
+- Message Effectiveness
+- Offer Suitability
+- Strategic Implications
+- Recommended Changes
+
+### G. Persona Scenario Library
+
+Simpan skenario yang pernah dijalankan.
+
+Fitur:
+
+- Save Scenario
+- Duplicate Scenario
+- Edit Scenario
+- Compare Results
+- Version History
+- Export Report
+
+## 1.4 AI CUSTOMER WAR ROOM OUTPUT
+
+Setiap simulasi wajib menggunakan struktur:
+
+```json
+{
+  "scenario_name": "",
+  "campaign_context": "",
+  "persona_id": "",
+  "persona_profile": {},
+  "tested_offer": {},
+  "tested_message": "",
+  "response_assessment": {
+    "relevance": 0,
+    "value_perception": 0,
+    "purchase_objection": [],
+    "positive_drivers": [],
+    "negative_drivers": []
+  },
+  "strategic_insight": "",
+  "recommendation": [],
+  "assumptions": [],
+  "limitations": []
+}
+```
+
+Gunakan skala penilaian yang dijelaskan dengan jelas. Jangan mengubah skor AI menjadi klaim purchase probability tanpa model empiris yang tervalidasi.
+
+## 1.5 ACCEPTANCE CRITERIA
+
+- Persona dapat dibuat dan disimpan.
+- Persona dapat dihubungkan dengan Customer Intelligence.
+- Pengguna dapat menjalankan simulasi multi-persona.
+- Pengguna dapat membandingkan beberapa penawaran.
+- Hasil simulasi dapat disimpan.
+- AI menghasilkan penjelasan yang kontekstual.
+- Pengguna dapat mengedit dan mengulang simulasi.
+- Seluruh output memiliki asumsi dan keterbatasan.
+
+---
+
+# M14 — COMPETITIVE STRATEGY SIMULATOR
+
+## 2.1 PRODUCT OBJECTIVE
+
+Bangun Competitive Strategy Simulator untuk mengevaluasi dampak perubahan strategi kompetitor terhadap posisi bisnis dan menentukan respons yang paling layak.
+
+Sistem harus mampu menguji berbagai kondisi kompetisi dan membantu pengguna memahami konsekuensi dari setiap alternatif respons.
+
+## 2.2 MODULE ARCHITECTURE
+
+### A. Competitor Scenario Builder
+
+Pengguna dapat membuat skenario perubahan kompetitor.
+
+Skenario wajib:
+
+1. Price Reduction
+2. Price Increase
+3. Product Launch
+4. Product Discontinuation
+5. Promotional Expansion
+6. Advertising Budget Increase
+7. Geographic Expansion
+8. Distribution Expansion
+9. Brand Repositioning
+10. New Market Entry
+
+Setiap skenario memiliki:
+
+- Competitor
+- Scenario Type
+- Baseline Condition
+- Changed Variables
+- Expected Market Impact
+- Scenario Duration
+- Assumptions
+
+### B. Competitor Response Engine
+
+AI menganalisis kemungkinan respons kompetitor berdasarkan informasi yang tersedia.
+
+Contoh:
+
+Jika kompetitor menurunkan harga, AI harus mengevaluasi:
+
+- Price Positioning
+- Customer Price Sensitivity
+- Product Differentiation
+- Margin Structure
+- Competitor Strength
+- Market Demand
+
+Sistem tidak boleh mengasumsikan bahwa kompetitor akan mengambil tindakan tertentu tanpa evidence. Pisahkan observed facts dari hypothetical scenarios.
+
+### C. Market Position Impact
+
+Analisis dampak skenario terhadap:
+
+- Competitive Position
+- Price Competitiveness
+- Perceived Value
+- Customer Attraction
+- Market Share Opportunity
+- Competitive Advantage
+- Revenue Exposure
+- Margin Exposure
+
+### D. Strategic Response Matrix
+
+Sediakan alternatif:
+
+1. Match Competitor
+2. Differentiate
+3. Defend Market Position
+4. Attack Niche Segment
+5. Expand Market
+6. Strengthen Customer Loyalty
+7. Improve Product Value
+8. Change Pricing Strategy
+9. Increase Channel Efficiency
+
+Setiap alternatif harus dievaluasi dari sisi biaya, kelayakan, risiko dan potensi manfaat.
+
+### E. Competitive Scenario Comparison
+
+Pengguna dapat membandingkan:
+
+- Baseline Scenario
+- Competitor Aggressive Scenario
+- Competitor Defensive Scenario
+- Price War Scenario
+- Market Expansion Scenario
+- User-Defined Scenario
+
+### F. Competitive Strategic Recommendation
+
+AI menghasilkan:
+
+- Scenario Interpretation
+- Competitive Threat
+- Strategic Opportunity
+- Recommended Response
+- Alternative Response
+- Financial Implications
+- Implementation Requirements
+- Risk Assessment
+
+## 2.3 VISUALIZATION REQUIREMENTS
+
+Bangun visualisasi:
+
+- Competitive Positioning Map
+- Competitor Scenario Matrix
+- Price Comparison Chart
+- Competitive Response Matrix
+- Market Position Sensitivity
+- Scenario Impact Comparison
+
+## 2.4 ACCEPTANCE CRITERIA
+
+- Pengguna dapat memilih kompetitor.
+- Pengguna dapat membuat skenario perubahan.
+- Sistem dapat membandingkan baseline dengan skenario.
+- AI menghasilkan respons strategis.
+- Hasil terhubung dengan Competitive Intelligence.
+- Seluruh asumsi dapat diedit.
+- Hasil simulasi dapat disimpan dan dibandingkan.
+
+---
+
+# M15 — WHAT-IF MARKETING LAB
+
+## 3.1 PRODUCT OBJECTIVE
+
+Bangun What-If Marketing Lab sebagai quantitative marketing simulation environment.
+
+Pengguna dapat mengubah variabel marketing dan mengamati bagaimana perubahan tersebut memengaruhi revenue, conversion, acquisition cost, profitability dan marketing return.
+
+Berbeda dengan modul AI Customer War Room yang berfokus pada interpretasi perilaku pelanggan, What-If Lab harus berfokus pada perhitungan kuantitatif yang dapat direproduksi.
+
+## 3.2 MODULE ARCHITECTURE
+
+### A. Marketing Variable Controller
+
+Sediakan input variabel:
+
+**Financial Variables**
+- Marketing Budget
+- Advertising Spend
+- Product Price
+- Product Cost
+- Average Order Value
+- Gross Margin
+
+**Customer Variables**
+- Customer Acquisition Cost
+- Customer Lifetime Value
+- Retention Rate
+- Repeat Purchase Rate
+- Churn Rate
+
+**Marketing Variables**
+- Traffic
+- Leads
+- Click-Through Rate
+- Conversion Rate
+- Cost Per Click
+- Cost Per Acquisition
+- Impressions
+
+Pengguna dapat mengubah baseline dan scenario values.
+
+### B. Revenue Impact Simulator
+
+Implementasikan perhitungan:
+
+```text
+Revenue = Number of Orders × Average Order Value
+
+Number of Orders = Qualified Traffic × Conversion Rate
+
+Customer Acquisition Cost =
+Total Acquisition Spend / New Customers
+
+ROAS =
+Attributed Revenue / Advertising Spend
+
+Marketing ROI =
+(Incremental Contribution Profit - Marketing Investment)
+ / Marketing Investment
+
+Gross Profit =
+Revenue - Cost of Goods Sold
+```
+
+Jangan mencampurkan ROAS dengan ROI. Definisikan revenue attribution dan biaya yang digunakan.
+
+### C. CAC & CLV Simulator
+
+Fitur:
+
+- CAC Scenario
+- CLV Scenario
+- Retention Scenario
+- Repeat Purchase Scenario
+- Customer Payback Period
+- CLV to CAC Ratio
+
+CLV harus menggunakan model yang sesuai dengan ketersediaan data.
+
+Bedakan simple historical CLV, contribution-based CLV dan predictive CLV.
+
+### D. Conversion Scenario Simulator
+
+Pengguna dapat mengubah:
+
+- Traffic
+- Lead Conversion
+- Purchase Conversion
+- Funnel Drop-Off
+- Landing Page Conversion
+
+Sistem menghitung pengaruh perubahan setiap tahapan terhadap hasil akhir.
+
+### E. Budget Sensitivity Analysis
+
+Menguji perubahan budget:
+
+- Budget +10%
+- Budget +20%
+- Budget -10%
+- Budget -20%
+- Custom Budget
+
+Sistem harus mempertimbangkan diminishing returns jika terdapat data atau asumsi yang mendukung. Jangan mengasumsikan peningkatan budget selalu menghasilkan peningkatan revenue secara linear.
+
+### F. Scenario Comparison Engine
+
+Sediakan:
+
+- Best Case
+- Base Case
+- Worst Case
+- User-Defined Scenario
+- Historical Baseline
+
+Setiap scenario harus memiliki parameter, formula version dan calculation timestamp.
+
+### G. Sensitivity Analysis
+
+Gunakan Python untuk mengidentifikasi variabel yang memiliki dampak terbesar terhadap output.
+
+Metode yang dapat digunakan:
+
+- One-Way Sensitivity Analysis
+- Two-Way Sensitivity Analysis
+- Tornado Analysis
+- Scenario Matrix
+- Monte Carlo Simulation apabila distribusi input dapat ditentukan secara wajar.
+
+### H. AI Scenario Interpretation
+
+AI menjelaskan:
+
+1. Perubahan variabel.
+2. Dampak terhadap revenue.
+3. Dampak terhadap CAC.
+4. Dampak terhadap profit.
+5. Variabel paling sensitif.
+6. Risiko skenario.
+7. Rekomendasi tindakan.
+
+## 3.3 VISUALIZATION REQUIREMENTS
+
+- Revenue Projection Chart
+- Marketing ROI Comparison
+- CAC vs CLV Chart
+- Conversion Funnel
+- Budget Sensitivity Tornado
+- Scenario Comparison Table
+- Variable Impact Chart
+- Financial Outcome Summary
+
+## 3.4 ACCEPTANCE CRITERIA
+
+- Semua perhitungan berjalan menggunakan Python.
+- Hasil dapat direproduksi.
+- Formula dapat diperiksa.
+- Pengguna dapat menyimpan scenario.
+- Perubahan parameter langsung memperbarui hasil perhitungan.
+- Actual dan simulated results dibedakan.
+- AI tidak mengarang angka perhitungan.
+- Hasil dapat dibandingkan dengan baseline.
+
+---
+
+# M16 — STRATEGY DEPENDENCY MAP
+
+## 4.1 PRODUCT OBJECTIVE
+
+Bangun Strategy Dependency Map sebagai interactive knowledge graph yang menghubungkan seluruh marketing framework.
+
+Sistem harus membantu pengguna memahami bagaimana suatu keputusan dapat memengaruhi framework lainnya.
+
+## 4.2 MODULE ARCHITECTURE
+
+### A. Framework Relationship Graph
+
+Hubungkan:
+
+- Business Objectives
+- Market Research
+- Customer Segmentation
+- Customer Persona
+- Competitor Analysis
+- STP
+- Value Proposition
+- Positioning
+- Pricing
+- Marketing Mix
+- Channel Strategy
+- Campaign Strategy
+- Budget
+- KPI
+- Performance
+
+### B. Dependency Relationship Engine
+
+Setiap node harus mempunyai relasi:
+
+- Depends On
+- Influences
+- Derived From
+- Conflicts With
+- Supports
+- Measures
+- Validates
+
+### C. Strategic Impact Visualization
+
+Contoh:
+
+Perubahan target segment dapat memengaruhi:
+
+```text
+TARGET SEGMENT CHANGE
+        |
+        ├── Customer Persona
+        ├── Positioning
+        ├── Value Proposition
+        ├── Pricing Strategy
+        ├── Communication Message
+        ├── Channel Selection
+        ├── Campaign Strategy
+        └── KPI Framework
+```
+
+Pengguna dapat memilih node untuk melihat hubungan dan konsekuensinya.
+
+### D. Dependency Risk Detection
+
+AI harus mendeteksi:
+
+- Missing Dependencies
+- Inconsistent Assumptions
+- Conflicting Strategies
+- Unsupported Recommendations
+- Misaligned KPI
+- Incomplete Framework
+- Broken Strategy Relationships
+
+### E. Strategic Traceability
+
+Setiap strategi harus dapat ditelusuri ke:
+
+- Source Data
+- Original Framework
+- Assumption
+- Analysis
+- Recommendation
+- Related Decision
+- Implementation Result
+
+### F. Interactive Graph Controls
+
+Implementasikan:
+
+- Zoom
+- Pan
+- Node Selection
+- Node Expansion
+- Node Collapse
+- Filter by Framework
+- Filter by Dependency
+- Search Node
+- Highlight Relationship
+- View Node Details
+
+## 4.3 TECHNICAL REQUIREMENTS
+
+Gunakan React Flow atau graph visualization library yang kompatibel dengan stack existing.
+
+Graph disimpan dalam bentuk node dan edge yang memiliki stable identifiers.
+
+Jangan membangun relasi hanya dari nama node atau hasil parsing teks bebas.
+
+## 4.4 ACCEPTANCE CRITERIA
+
+- Seluruh framework dapat menjadi node.
+- Relasi antarframework tersimpan.
+- Pengguna dapat melihat dependency.
+- AI dapat mendeteksi konflik.
+- Perubahan framework memperbarui graph.
+- Setiap node dapat membuka detail framework terkait.
+- Graph dapat difilter dan dicari.
+
+---
+
+# M17 — AI STRATEGIC DECISION ROOM
+
+## 5.1 PRODUCT OBJECTIVE
+
+Bangun AI Strategic Decision Room sebagai pusat evaluasi dan pemilihan alternatif strategi.
+
+AI harus berperan sebagai strategic advisor yang dapat membandingkan opsi, memberikan argumen, menjelaskan trade-off dan merekomendasikan keputusan berdasarkan prioritas pengguna.
+
+## 5.2 MODULE ARCHITECTURE
+
+### A. Strategic Alternative Generator
+
+Input:
+
+- Business Objective
+- Marketing Problem
+- Current Strategy
+- Available Resources
+- Budget Constraints
+- Risk Tolerance
+- Time Horizon
+
+AI menghasilkan minimal tiga alternatif strategi jika konteks dan data mencukupi.
+
+### B. Decision Criteria Builder
+
+Kriteria:
+
+- Business Impact
+- Strategic Fit
+- Financial Feasibility
+- Implementation Complexity
+- Time to Value
+- Risk Exposure
+- Resource Requirement
+- Long-Term Sustainability
+
+Pengguna dapat menentukan bobot setiap kriteria.
+
+### C. Multi-Criteria Decision Analysis
+
+Implementasikan Weighted Scoring Model.
+
+```text
+Weighted Score =
+Σ (Criterion Weight × Alternative Score)
+```
+
+Pastikan:
+- Bobot dinormalisasi.
+- Total bobot konsisten.
+- Skala penilaian sama.
+- Kriteria manfaat dan biaya dibedakan.
+- Pengguna dapat mengubah bobot.
+- Hasil perhitungan dapat diaudit.
+
+MCDA harus menjadi alat bantu, bukan keputusan otomatis yang dianggap objektif.
+
+### D. Strategy Scoring Engine
+
+Setiap alternatif mendapatkan:
+
+- Overall Score
+- Business Impact Score
+- Feasibility Score
+- Risk Score
+- Financial Score
+- Strategic Fit Score
+
+AI harus memberikan alasan di balik setiap skor.
+
+### E. Trade-Off Analysis
+
+AI menjelaskan:
+
+- What We Gain
+- What We Sacrifice
+- What Could Go Wrong
+- What Resources Are Required
+- What Assumptions Must Hold
+- What Conditions Could Change the Decision
+
+### F. AI Challenge Mode
+
+Sediakan mode kritik strategis.
+
+Pengguna dapat meminta AI:
+- Menantang asumsi.
+- Mencari kelemahan strategi.
+- Memberikan counterargument.
+- Mengidentifikasi blind spots.
+- Membandingkan strategi agresif dan konservatif.
+- Menguji kelayakan implementasi.
+
+### G. Decision Recommendation
+
+Output:
+
+- Recommended Strategy
+- Supporting Evidence
+- Scoring Breakdown
+- Strategic Trade-Off
+- Implementation Requirements
+- Risk Mitigation
+- Expected Outcomes
+- Decision Conditions
+
+### H. Decision Log
+
+Simpan:
+
+- Decision ID
+- Decision Title
+- Decision Owner
+- Selected Alternative
+- Decision Date
+- Supporting Analysis
+- Assumptions
+- Expected Results
+- Actual Results
+- Decision Status
+
+### I. Decision Outcome Tracking
+
+Hubungkan keputusan dengan actual performance untuk mengetahui apakah keputusan menghasilkan outcome sesuai ekspektasi.
+
+## 5.3 ACCEPTANCE CRITERIA
+
+- Pengguna dapat membuat decision case.
+- AI dapat menghasilkan alternatif.
+- Kriteria dapat disesuaikan.
+- Scoring dapat diperiksa.
+- Trade-off tersedia.
+- AI Challenge Mode berfungsi.
+- Keputusan tersimpan.
+- Outcome dapat dievaluasi.
+
+---
+
+# PART 2 — PHASE 6
+# ADVANCED MARKETING INTELLIGENCE
+
+## 6.1 PHASE OBJECTIVE
+
+Phase 6 bertujuan membangun kemampuan advanced intelligence yang dapat mengintegrasikan seluruh informasi bisnis menjadi representasi digital, mengevaluasi ketahanan strategi, menemukan peluang dan mengoptimalkan sumber daya.
+
+Modul wajib:
+
+- M18 Marketing Digital Twin
+- M19 Campaign Pre-Mortem AI
+- M20 Market White Space Detector
+- M21 Strategy Stress Testing
+- M22 Marketing Resource Optimizer
+- M23 Marketing Strategy Control Tower
+
+---
+
+# M18 — MARKETING DIGITAL TWIN
+
+## 7.1 PRODUCT OBJECTIVE
+
+Bangun Marketing Digital Twin sebagai representasi digital bisnis yang mengintegrasikan data bisnis, produk, pelanggan, kompetitor, pasar, marketing strategy dan performance.
+
+Digital Twin harus memungkinkan pengguna menguji skenario perubahan strategi berdasarkan model bisnis virtual.
+
+Jangan membatasi Digital Twin menjadi dashboard biasa. Digital Twin harus memiliki data model, baseline, parameter, relationship, simulation engine dan calibration mechanism.
+
+## 7.2 MODULE ARCHITECTURE
+
+### A. Digital Business Model
+
+Bangun representasi digital:
+
+- Business Profile
+- Product Portfolio
+- Customer Segments
+- Customer Personas
+- Competitors
+- Pricing Structure
+- Distribution Channels
+- Marketing Budget
+- Revenue Structure
+- Business Objectives
+
+### B. Market Environment Model
+
+Mewakili kondisi eksternal:
+
+- Market Size
+- Market Demand
+- Industry Growth
+- Market Trends
+- Competitor Conditions
+- Consumer Trends
+- External Risks
+
+### C. Customer Behavior Model
+
+Mewakili:
+
+- Customer Segmentation
+- Purchase Motivation
+- Price Sensitivity
+- Retention Behavior
+- Repeat Purchase
+- Churn Patterns
+- Customer Lifetime Value
+
+### D. Marketing Performance Model
+
+Integrasikan:
+
+- Traffic
+- Leads
+- Conversion
+- CAC
+- CLV
+- Revenue
+- Gross Margin
+- Marketing Spend
+- ROAS
+- ROI
+- Retention
+
+### E. Digital Twin Scenario Engine
+
+Pengguna dapat menguji:
+
+1. Product Price Change
+2. Marketing Budget Change
+3. Customer Segment Change
+4. New Product Launch
+5. Channel Expansion
+6. Competitor Price Reduction
+7. Demand Decline
+8. Customer Retention Improvement
+9. Campaign Expansion
+10. Resource Constraints
+
+### F. Digital Twin Calibration
+
+Bandingkan:
+
+- Model Baseline
+- Predicted Result
+- Actual Result
+- Variance
+- Model Error
+
+Gunakan hasil tersebut untuk mengkalibrasi parameter model.
+
+### G. Digital Twin Versioning
+
+Simpan:
+
+- Model Version
+- Baseline Data
+- Parameters
+- Assumptions
+- Scenario History
+- Calibration History
+
+### H. Digital Twin Insight Engine
+
+AI menjelaskan:
+
+- Business Model Sensitivity
+- Key Value Drivers
+- Operational Constraints
+- Strategic Vulnerabilities
+- Growth Opportunities
+- Scenario Implications
+
+## 7.3 VISUALIZATION REQUIREMENTS
+
+- Digital Business Model Map
+- Business Variable Relationship
+- Revenue Driver Tree
+- Customer Value Flow
+- Scenario Comparison
+- Model vs Actual Chart
+- Sensitivity Analysis
+- Business Health Overview
+
+## 7.4 ACCEPTANCE CRITERIA
+
+- Digital Twin menggunakan data bisnis aktual yang tersedia.
+- Model memiliki baseline.
+- Parameter dapat diubah.
+- Skenario dapat disimpan.
+- Hasil simulasi dapat dibandingkan.
+- Model dapat dikalibrasi.
+- Setiap output memiliki assumptions dan limitations.
+
+---
+
+# M19 — CAMPAIGN PRE-MORTEM AI
+
+## 8.1 PRODUCT OBJECTIVE
+
+Bangun Campaign Pre-Mortem AI untuk mengidentifikasi kemungkinan penyebab kegagalan campaign sebelum campaign diluncurkan.
+
+Pendekatan ini harus membuat AI berperan sebagai campaign risk analyst yang secara aktif mencari kelemahan strategi.
+
+## 8.2 MODULE ARCHITECTURE
+
+### A. Campaign Risk Scanner
+
+Periksa:
+
+- Campaign Objective
+- Target Audience
+- Customer Insight
+- Positioning
+- Value Proposition
+- Message
+- Offer
+- Pricing
+- Channel
+- Budget
+- Timeline
+- Creative Direction
+- KPI
+
+### B. Failure Scenario Generator
+
+AI membuat berbagai skenario kegagalan.
+
+Contoh:
+
+- Target audience terlalu luas.
+- Pesan tidak sesuai dengan kebutuhan pelanggan.
+- Offer tidak cukup menarik.
+- Harga tidak kompetitif.
+- Budget tidak memadai.
+- Channel tidak sesuai dengan customer behavior.
+- Conversion assumptions terlalu optimistis.
+- Timeline tidak realistis.
+
+### C. Risk Assessment Engine
+
+Gunakan Risk Matrix:
+
+```text
+Risk Priority =
+Likelihood Score × Impact Score
+```
+
+Sediakan:
+- Low Risk
+- Moderate Risk
+- High Risk
+- Critical Risk
+
+Gunakan risk scoring yang transparan dan dapat diubah.
+
+### D. Campaign Weakness Detector
+
+AI mencari:
+
+- Strategic Misalignment
+- Weak Value Proposition
+- Targeting Inconsistency
+- Unsupported Assumptions
+- Budget Constraints
+- Operational Bottlenecks
+- Measurement Gaps
+
+### E. Preventive Action Generator
+
+Setiap risiko harus memiliki:
+
+- Risk Description
+- Root Cause Hypothesis
+- Potential Impact
+- Preventive Action
+- Contingency Plan
+- Responsible Role
+- Validation Method
+
+### F. Campaign Readiness Score
+
+Hitung readiness berdasarkan:
+
+- Strategy Completeness
+- Audience Fit
+- Message Quality
+- Budget Readiness
+- Channel Readiness
+- Operational Readiness
+- Measurement Readiness
+
+### G. Launch Recommendation
+
+Kategori:
+
+- Ready to Launch
+- Ready with Conditions
+- Needs Revision
+- High Risk
+
+AI harus menjelaskan alasan rekomendasi dan syarat yang harus dipenuhi.
+
+## 8.3 ACCEPTANCE CRITERIA
+
+- Campaign dapat diambil dari Campaign Planner.
+- AI memeriksa seluruh komponen campaign.
+- Risiko dapat disimpan.
+- Risk score dapat diperiksa.
+- Preventive action tersedia.
+- Readiness score dapat diperbarui.
+- Pengguna dapat melakukan reassessment.
+
+---
+
+# M20 — MARKET WHITE SPACE DETECTOR
+
+## 9.1 PRODUCT OBJECTIVE
+
+Bangun Market White Space Detector untuk menemukan peluang pasar yang belum dilayani secara optimal.
+
+Sistem harus menghubungkan unmet customer needs, competitor gaps, market demand dan business capabilities untuk menemukan peluang yang dapat divalidasi.
+
+## 9.2 MODULE ARCHITECTURE
+
+### A. Unmet Needs Detector
+
+Analisis:
+
+- Customer Complaints
+- Customer Reviews
+- Survey Findings
+- Interview Findings
+- Customer Pain Points
+- Unmet Expectations
+- Switching Reasons
+
+### B. Competitor Gap Analysis
+
+Bandingkan kompetitor berdasarkan:
+
+- Product Offering
+- Price Range
+- Service Quality
+- Distribution
+- Customer Experience
+- Product Features
+- Market Coverage
+
+### C. Market Demand Analysis
+
+Analisis:
+
+- Search Demand
+- Customer Interest
+- Market Growth
+- Purchase Intent Signals
+- Segment Demand
+- Seasonal Demand
+
+Gunakan data eksternal hanya apabila sumbernya tersedia dan dapat diverifikasi.
+
+### D. Underserved Segment Detection
+
+Identifikasi segmen pelanggan yang:
+
+- Memiliki kebutuhan spesifik.
+- Belum mendapatkan solusi memadai.
+- Memiliki potensi permintaan.
+- Dapat dijangkau bisnis.
+- Sesuai dengan kemampuan perusahaan.
+
+### E. Product Opportunity Mapping
+
+Hubungkan kebutuhan pelanggan dengan peluang produk dan layanan.
+
+### F. White Space Opportunity Scoring
+
+Kriteria:
+
+- Market Demand
+- Customer Pain Severity
+- Competitive Gap
+- Revenue Potential
+- Profitability
+- Business Capability
+- Implementation Feasibility
+- Strategic Fit
+
+### G. Opportunity Validation Planner
+
+Untuk setiap peluang, AI membuat:
+
+- Opportunity Hypothesis
+- Target Segment
+- Value Proposition
+- Validation Questions
+- Survey Plan
+- Interview Plan
+- MVP Recommendation
+- Success Criteria
+
+### H. Opportunity Portfolio
+
+Simpan dan bandingkan peluang.
+
+Status:
+
+- Identified
+- Under Research
+- Validation
+- Validated
+- Rejected
+- Ready for Execution
+
+## 9.3 VISUALIZATION REQUIREMENTS
+
+- Market Opportunity Matrix
+- Customer Pain Point Map
+- Competitor Gap Matrix
+- Segment Opportunity Map
+- Opportunity Priority Ranking
+- Opportunity Validation Funnel
+
+## 9.4 ACCEPTANCE CRITERIA
+
+- Peluang dapat diidentifikasi.
+- Bukti dan asumsi dipisahkan.
+- Kompetitor dapat dibandingkan.
+- Opportunity score transparan.
+- Validasi dapat direncanakan.
+- Peluang dapat dihubungkan ke Marketing Strategy.
+
+---
+
+# M21 — STRATEGY STRESS TESTING
+
+## 10.1 PRODUCT OBJECTIVE
+
+Bangun Strategy Stress Testing untuk menguji ketahanan strategi marketing terhadap perubahan kondisi pasar, pelanggan, kompetitor dan finansial.
+
+AI harus secara aktif mencari kondisi yang dapat membuat strategi gagal.
+
+## 10.2 MODULE ARCHITECTURE
+
+### A. Strategic Assumption Audit
+
+Periksa asumsi terkait:
+
+- Market Demand
+- Customer Acquisition
+- Customer Retention
+- Pricing
+- Competitor Behavior
+- Marketing Budget
+- Channel Performance
+- Conversion
+- Revenue Growth
+
+### B. Scenario Stress Testing
+
+Skenario:
+
+1. Demand Decline
+2. Price War
+3. CAC Increase
+4. Conversion Decline
+5. Budget Reduction
+6. Competitor Expansion
+7. Channel Disruption
+8. Customer Churn Increase
+9. Product Cost Increase
+10. Market Saturation
+
+### C. Strategic Vulnerability Detection
+
+AI mencari:
+
+- Critical Dependency
+- Weak Assumption
+- High Cost Exposure
+- Low Margin Buffer
+- Customer Concentration
+- Channel Dependency
+- Competitive Vulnerability
+
+### D. Sensitivity Testing
+
+Gunakan:
+
+- One-Way Sensitivity
+- Multi-Variable Sensitivity
+- Scenario Matrix
+- Threshold Analysis
+- Monte Carlo Simulation apabila distribusi input dapat dipertanggungjawabkan.
+
+### E. Strategic Resilience Score
+
+Evaluasi:
+
+- Financial Resilience
+- Customer Resilience
+- Competitive Resilience
+- Channel Resilience
+- Operational Resilience
+
+### F. Alternative Strategy Generator
+
+AI menyusun alternatif strategi ketika kondisi baseline tidak dapat dipertahankan.
+
+### G. Stress Test Report
+
+Output:
+
+- Baseline Strategy
+- Stress Scenario
+- Changed Assumptions
+- Expected Impact
+- Vulnerability
+- Resilience Score
+- Mitigation Plan
+- Alternative Strategy
+
+## 10.3 ACCEPTANCE CRITERIA
+
+- Strategi dapat diuji dengan berbagai skenario.
+- Parameter dapat disesuaikan.
+- Dampak dapat dihitung.
+- Risiko dapat ditelusuri.
+- Hasil dapat dibandingkan.
+- AI memberikan rekomendasi mitigasi.
+
+---
+
+# M22 — MARKETING RESOURCE OPTIMIZER
+
+## 11.1 PRODUCT OBJECTIVE
+
+Bangun Marketing Resource Optimizer untuk membantu pengguna menentukan alokasi budget, tenaga kerja, waktu dan channel berdasarkan tujuan bisnis serta keterbatasan sumber daya.
+
+Sistem harus mengoptimalkan penggunaan sumber daya, bukan sekadar membagi budget secara proporsional.
+
+## 11.2 MODULE ARCHITECTURE
+
+### A. Resource Inventory
+
+Catat:
+
+- Total Marketing Budget
+- Channel Budget
+- Campaign Budget
+- Available Employees
+- Working Hours
+- Agency Resources
+- Creative Resources
+- Technology Resources
+
+### B. Budget Optimization
+
+Menganalisis distribusi anggaran berdasarkan:
+
+- Campaign Priority
+- Expected Contribution
+- Historical Performance
+- CAC
+- ROAS
+- Marginal Return
+- Risk
+- Budget Constraints
+
+### C. Campaign Priority Ranking
+
+Gunakan:
+
+- Business Impact
+- Strategic Fit
+- Cost Efficiency
+- Execution Feasibility
+- Time to Value
+- Risk
+
+### D. Resource Capacity Planning
+
+Analisis:
+
+- Available Capacity
+- Required Capacity
+- Workload
+- Skill Requirements
+- Timeline Constraints
+- Resource Bottlenecks
+
+### E. Marketing Mix Optimization
+
+Mencari kombinasi channel yang sesuai dengan tujuan dan batasan.
+
+### F. Budget Constraint Solver
+
+Pengguna dapat menentukan:
+
+- Total Budget
+- Minimum Channel Allocation
+- Maximum Channel Allocation
+- Required Campaigns
+- Minimum ROI Threshold
+- Channel Constraints
+- Resource Constraints
+
+Gunakan optimization method yang sesuai dengan karakteristik masalah.
+
+Metode yang dapat digunakan:
+
+- Linear Programming
+- Integer Programming
+- Constrained Optimization
+- Scenario-Based Optimization
+
+Jangan menggunakan optimization model jika input dan objective function belum cukup jelas.
+
+### G. Optimization Comparison
+
+Bandingkan:
+
+- Current Allocation
+- Recommended Allocation
+- Conservative Allocation
+- Growth-Oriented Allocation
+
+### H. Resource Efficiency Score
+
+Ukur:
+
+- Budget Utilization
+- Expected Return
+- Resource Utilization
+- Campaign Coverage
+- Execution Feasibility
+
+### I. AI Optimization Advisor
+
+AI menjelaskan:
+
+- Mengapa alokasi direkomendasikan.
+- Campaign mana yang diprioritaskan.
+- Channel mana yang perlu ditingkatkan.
+- Channel mana yang perlu dikurangi.
+- Apa trade-off dari optimasi.
+- Apa risiko dari setiap alternatif.
+
+## 11.3 ACCEPTANCE CRITERIA
+
+- Budget dapat diinput.
+- Constraints dapat ditentukan.
+- Optimization engine berjalan.
+- Hasil dapat dibandingkan.
+- Infeasible scenarios ditangani.
+- AI menjelaskan hasil optimasi.
+- Rekomendasi tidak langsung mengubah budget aktual.
+
+---
+
+# M23 — MARKETING STRATEGY CONTROL TOWER
+
+## 12.1 PRODUCT OBJECTIVE
+
+Bangun Marketing Strategy Control Tower sebagai pusat pengawasan seluruh aktivitas marketing.
+
+Control Tower harus mengintegrasikan strategic objectives, campaign status, KPI, budget, risk dan rekomendasi AI.
+
+## 12.2 MODULE ARCHITECTURE
+
+### A. Strategy Monitoring
+
+Pantau:
+
+- Active Strategies
+- Strategy Status
+- Strategic Milestones
+- Strategy Owners
+- Strategic Objectives
+
+### B. KPI Monitoring
+
+Pantau:
+
+- Target vs Actual
+- KPI Achievement
+- KPI Variance
+- Performance Trend
+- KPI Status
+
+### C. Campaign Monitoring
+
+Pantau:
+
+- Active Campaigns
+- Upcoming Campaigns
+- Delayed Campaigns
+- Campaign Completion
+- Campaign Performance
+
+### D. Budget Monitoring
+
+Pantau:
+
+- Allocated Budget
+- Actual Spend
+- Remaining Budget
+- Budget Variance
+- Budget Utilization
+
+### E. Strategic Risk Monitoring
+
+Pantau:
+
+- High Priority Risks
+- Emerging Risks
+- Unresolved Risks
+- Mitigation Progress
+
+### F. Target Deviation Detection
+
+Sistem mendeteksi penyimpangan target dan mengklasifikasikan tingkat urgensinya.
+
+### G. AI Action Recommendation
+
+AI menghasilkan:
+
+- Priority Action
+- Performance Diagnosis
+- Recommended Intervention
+- Responsible Role
+- Expected Impact
+- Urgency
+
+### H. Executive Briefing
+
+Generate ringkasan untuk manajemen:
+
+- Business Performance
+- Marketing Performance
+- Strategic Progress
+- Budget Status
+- Major Risks
+- Key Opportunities
+- Recommended Decisions
+
+### I. Alert & Notification
+
+Sediakan notifikasi ketika:
+
+- KPI berada di bawah threshold.
+- Campaign mengalami keterlambatan.
+- Budget mendekati batas.
+- Risiko meningkat.
+- Target strategis menyimpang.
+- Ada keputusan yang menunggu persetujuan.
+
+## 12.3 VISUALIZATION REQUIREMENTS
+
+- Executive Marketing Overview
+- Strategy Progress Board
+- KPI Performance Dashboard
+- Campaign Timeline
+- Budget Utilization
+- Risk Heatmap
+- Priority Action Queue
+- Marketing Performance Trends
+
+## 12.4 ACCEPTANCE CRITERIA
+
+- Data berasal dari modul terkait.
+- Dashboard menampilkan actual records.
+- Target dan actual dibedakan.
+- KPI dapat dipantau.
+- Alert menggunakan threshold yang dapat dikonfigurasi.
+- Rekomendasi AI memiliki sumber.
+- Pengguna dapat membuka detail sumber dari dashboard.
+
+---
+
+# PART 3 — PHASE 7
+# PREDICTIVE & AGENTIC AI
+
+## 13.1 PHASE OBJECTIVE
+
+Phase 7 bertujuan meningkatkan kemampuan MarketingOS dari analytical decision support menjadi predictive intelligence dan controlled autonomous workflow.
+
+Sistem harus mampu mempelajari pola historis, menghasilkan prediksi yang tervalidasi, mengevaluasi persepsi brand dan menyusun aktivitas marketing secara otomatis.
+
+Modul wajib:
+
+- M24 Marketing Strategy Autopsy
+- M25 Customer Behavior Prediction Engine
+- M26 Brand Perception Simulator
+- M27 Autonomous Campaign Planner
+
+---
+
+# M24 — MARKETING STRATEGY AUTOPSY
+
+## 14.1 PRODUCT OBJECTIVE
+
+Bangun Marketing Strategy Autopsy untuk melakukan post-mortem analysis terhadap strategi dan campaign yang tidak mencapai target.
+
+Sistem harus mampu mencari penyebab kegagalan, mengidentifikasi root cause dan menyusun rekomendasi perbaikan berdasarkan hasil aktual.
+
+## 14.2 MODULE ARCHITECTURE
+
+### A. Performance Gap Analysis
+
+Bandingkan:
+
+- Planned Target
+- Actual Performance
+- Historical Baseline
+- Previous Campaign
+- Industry Benchmark apabila tersedia
+
+### B. Failure Root Cause Analysis
+
+Implementasikan:
+
+- 5 Whys
+- Fishbone Diagram
+- Pareto Analysis
+- Root Cause Analysis
+- Variance Analysis
+
+### C. Strategy Failure Classification
+
+Kategori:
+
+1. Targeting Failure
+2. Positioning Failure
+3. Value Proposition Failure
+4. Pricing Failure
+5. Messaging Failure
+6. Channel Failure
+7. Budget Failure
+8. Execution Failure
+9. Measurement Failure
+10. Market Condition Change
+
+### D. Campaign Post-Mortem
+
+Analisis:
+
+- Campaign Objective
+- Planning Quality
+- Execution Quality
+- Budget Efficiency
+- Customer Response
+- Conversion Performance
+- Financial Outcome
+
+### E. Root Cause Evidence
+
+Setiap root cause harus memiliki:
+
+- Observed Evidence
+- Supporting Metrics
+- Related Assumption
+- Alternative Explanation
+- Confidence Level
+
+AI tidak boleh mengklaim hubungan sebab akibat hanya berdasarkan korelasi.
+
+### F. Lessons Learned Repository
+
+Simpan:
+
+- Failure Pattern
+- Successful Intervention
+- Customer Insight
+- Budget Learning
+- Channel Learning
+- Strategy Learning
+
+### G. Recovery Strategy Generator
+
+AI menyusun:
+
+- Immediate Corrective Action
+- Short-Term Improvement
+- Long-Term Strategic Change
+- Required Resources
+- Expected Outcome
+- Validation KPI
+
+### H. Historical Learning
+
+Hubungkan hasil post-mortem dengan campaign dan strategi baru agar pengalaman sebelumnya dapat digunakan kembali.
+
+## 14.3 ACCEPTANCE CRITERIA
+
+- Target dan actual dapat dibandingkan.
+- AI dapat mengidentifikasi gap.
+- Root cause memiliki evidence.
+- Lessons learned tersimpan.
+- Recovery plan dapat dibuat.
+- Hasil dapat digunakan oleh Campaign Planner.
+
+---
+
+# M25 — CUSTOMER BEHAVIOR PREDICTION ENGINE
+
+## 15.1 PRODUCT OBJECTIVE
+
+Bangun Customer Behavior Prediction Engine untuk memperkirakan kecenderungan perilaku pelanggan berdasarkan data historis yang tersedia.
+
+Fokus utama:
+
+- Customer Churn Prediction
+- Repeat Purchase Prediction
+- Upselling Opportunity
+- Cross-Selling Opportunity
+- Customer Lifetime Value Prediction
+- Customer Demand Forecasting
+
+Modul ini harus memiliki machine learning pipeline yang nyata dan tervalidasi.
+
+LLM tidak boleh digunakan sebagai pengganti statistical model atau predictive model.
+
+## 15.2 MODULE ARCHITECTURE
+
+### A. Customer Data Preparation
+
+Sumber data:
+
+- Transaction History
+- Purchase Frequency
+- Purchase Recency
+- Average Order Value
+- Product Category
+- Customer Tenure
+- Customer Segment
+- Marketing Engagement
+- Campaign Response
+- Customer Feedback
+
+Fitur:
+
+- Data Import
+- Data Validation
+- Missing Value Analysis
+- Duplicate Detection
+- Feature Engineering
+- Dataset Versioning
+
+### B. Customer Churn Prediction
+
+Mengidentifikasi pelanggan yang memiliki kecenderungan berhenti membeli atau menggunakan produk.
+
+Candidate Models:
+
+- Logistic Regression
+- Random Forest
+- Gradient Boosting
+- XGBoost apabila tersedia
+
+Output:
+
+- Customer Churn Risk Score
+- Risk Category
+- Key Predictive Features
+- Recommended Retention Action
+
+### C. Repeat Purchase Prediction
+
+Mengidentifikasi kemungkinan pembelian ulang berdasarkan pola historis.
+
+Fitur:
+
+- Purchase Frequency
+- Recency
+- Interpurchase Interval
+- Product Affinity
+- Historical Purchase Behavior
+
+### D. Upselling & Cross-Selling Opportunity
+
+Menganalisis peluang:
+
+- Product Affinity
+- Complementary Products
+- Customer Value
+- Purchase History
+- Segment Behavior
+
+### E. Customer Lifetime Value Prediction
+
+Estimasi nilai pelanggan menggunakan metode yang sesuai dengan struktur data.
+
+Bedakan:
+- Historical CLV
+- Predictive CLV
+- Contribution-Based CLV
+
+### F. Customer Demand Forecasting
+
+Menganalisis pola permintaan berdasarkan:
+
+- Historical Sales
+- Seasonality
+- Trend
+- Promotional Period
+- Product Category
+
+### G. Customer Propensity Scoring
+
+Menghasilkan propensity score untuk tindakan tertentu.
+
+Contoh:
+
+- Purchase Propensity
+- Churn Propensity
+- Upsell Propensity
+- Campaign Response Propensity
+
+### H. Model Evaluation
+
+Wajib tersedia:
+
+For Classification:
+- Precision
+- Recall
+- F1 Score
+- ROC-AUC
+- PR-AUC
+- Confusion Matrix
+- Calibration
+
+For Regression:
+- MAE
+- RMSE
+- MAPE jika sesuai
+- Residual Analysis
+
+Untuk imbalanced dataset, gunakan metrik yang sesuai dan jangan mengandalkan accuracy saja.
+
+### I. Model Registry
+
+Simpan:
+
+- Model ID
+- Model Version
+- Training Dataset
+- Feature Schema
+- Training Date
+- Evaluation Metrics
+- Model Status
+- Model Parameters
+
+### J. Prediction Monitoring
+
+Pantau:
+
+- Prediction Distribution
+- Feature Drift
+- Data Drift
+- Model Performance
+- Prediction Stability
+
+### K. Retention Action Recommendation
+
+AI menghubungkan prediksi dengan tindakan marketing.
+
+Contoh:
+
+Pelanggan dengan risiko churn tinggi dapat menjadi kandidat untuk retention campaign, tetapi rekomendasi tindakan harus mempertimbangkan customer value, cost dan kemungkinan efektivitas intervensi.
+
+## 15.3 IMPORTANT MODEL GOVERNANCE
+
+- Jangan melatih model tanpa dataset yang cukup.
+- Jangan mengklaim akurasi sebelum evaluasi.
+- Gunakan train-validation-test split yang tepat.
+- Gunakan temporal validation untuk data transaksi berbasis waktu.
+- Hindari data leakage.
+- Dokumentasikan feature engineering.
+- Periksa bias.
+- Simpan model version.
+- Gunakan human review untuk keputusan berdampak tinggi.
+- Prediksi bukan jaminan perilaku pelanggan.
+
+Jika data belum mencukupi, tampilkan Data Readiness Assessment dan berikan rekomendasi kebutuhan dataset. Jangan membuat angka prediksi palsu.
+
+## 15.4 ACCEPTANCE CRITERIA
+
+- Data pelanggan dapat diproses.
+- Dataset tervalidasi.
+- Feature engineering berjalan.
+- Model dapat dilatih.
+- Model dapat dievaluasi.
+- Prediction result tersimpan.
+- Model version tercatat.
+- Prediction dapat dijelaskan.
+- AI menghasilkan rekomendasi berdasarkan output model.
+
+---
+
+# M26 — BRAND PERCEPTION SIMULATOR
+
+## 16.1 PRODUCT OBJECTIVE
+
+Bangun Brand Perception Simulator untuk mengevaluasi bagaimana perubahan harga, pesan, positioning, visual identity dan pengalaman pelanggan dapat memengaruhi persepsi brand.
+
+Sistem harus mengintegrasikan brand framework, customer persona, customer feedback dan competitive positioning.
+
+## 16.2 MODULE ARCHITECTURE
+
+### A. Brand Attribute Analyzer
+
+Identifikasi:
+
+- Brand Quality
+- Brand Trust
+- Brand Affordability
+- Brand Premium Perception
+- Brand Innovation
+- Brand Reliability
+- Brand Convenience
+- Brand Personality
+
+### B. Brand Positioning Scenario
+
+Pengguna dapat menguji alternatif positioning.
+
+Contoh:
+
+- Affordable Brand
+- Premium Brand
+- Quality-Focused Brand
+- Innovation-Focused Brand
+- Convenience-Focused Brand
+
+AI menganalisis kesesuaian positioning terhadap target pelanggan dan kompetitor.
+
+### C. Price Perception Simulator
+
+Menguji:
+
+- Price Increase
+- Price Reduction
+- Premium Pricing
+- Discount Strategy
+- Product Bundling
+
+Analisis:
+
+- Perceived Value
+- Price Fairness
+- Premium Perception
+- Affordability
+- Brand Consistency
+
+### D. Messaging Perception Simulator
+
+Menguji variasi:
+
+- Emotional Message
+- Functional Message
+- Value-Based Message
+- Premium Message
+- Promotional Message
+
+### E. Visual Identity Consistency
+
+Evaluasi:
+
+- Logo Usage
+- Brand Colors
+- Typography
+- Image Direction
+- Visual Tone
+- Brand Guidelines
+
+Jika menggunakan image analysis, hasil harus diperlakukan sebagai penilaian berbantuan AI, bukan pengukuran objektif persepsi seluruh pelanggan.
+
+### F. Brand Sentiment Analysis
+
+Analisis:
+
+- Customer Reviews
+- Social Feedback
+- Survey Responses
+- Complaints
+- Customer Comments
+
+Klasifikasi:
+
+- Positive
+- Neutral
+- Negative
+- Mixed
+
+### G. Brand Perception Comparison
+
+Bandingkan:
+
+- Baseline Brand Perception
+- Proposed Brand Perception
+- Historical Customer Feedback
+- Competitor Perception
+
+### H. Brand Perception Recommendation
+
+AI menghasilkan:
+
+- Perception Gap
+- Positioning Risk
+- Brand Consistency Issue
+- Messaging Improvement
+- Recommended Brand Action
+
+## 16.3 VISUALIZATION REQUIREMENTS
+
+- Brand Attribute Radar
+- Brand Perception Map
+- Competitor Perception Comparison
+- Sentiment Distribution
+- Positioning Scenario Comparison
+- Brand Consistency Score
+
+## 16.4 ACCEPTANCE CRITERIA
+
+- Brand attributes dapat dikelola.
+- Pengguna dapat menguji alternatif positioning.
+- Customer feedback dapat dianalisis.
+- Brand perception dapat dibandingkan.
+- Sumber data tersedia.
+- Hasil simulasi dibedakan dari actual customer research.
+
+---
+
+# M27 — AUTONOMOUS CAMPAIGN PLANNER
+
+## 17.1 PRODUCT OBJECTIVE
+
+Bangun Autonomous Campaign Planner sebagai AI-powered campaign workflow orchestration system.
+
+Sistem harus mampu menerjemahkan strategi marketing menjadi rencana aktivitas, timeline, task, dependency, resource allocation dan monitoring.
+
+AI harus bekerja secara terkontrol dengan human approval.
+
+Tujuan modul ini bukan membuat AI bertindak tanpa batas, melainkan meningkatkan efisiensi perencanaan dan koordinasi campaign.
+
+## 17.2 MODULE ARCHITECTURE
+
+### A. Campaign Workflow Generator
+
+Input:
+
+- Marketing Strategy
+- Campaign Objective
+- Target Audience
+- Campaign Budget
+- Available Resources
+- Timeline
+- Marketing Channels
+- KPI Targets
+
+AI menghasilkan workflow campaign yang lengkap.
+
+### B. Campaign Task Generator
+
+Contoh task:
+
+- Market Research
+- Audience Validation
+- Campaign Brief Preparation
+- Creative Development
+- Landing Page Preparation
+- Advertising Setup
+- Content Scheduling
+- Campaign Launch
+- Performance Monitoring
+- Campaign Evaluation
+
+Setiap task memiliki:
+
+- Task Name
+- Description
+- Priority
+- Owner Role
+- Due Date
+- Estimated Duration
+- Dependencies
+- Deliverable
+- Status
+
+### C. Task Dependency Management
+
+Bangun dependency antara task.
+
+Jenis dependency:
+
+- Finish to Start
+- Start to Start
+- Finish to Finish
+- Start to Finish apabila relevan
+
+Identifikasi critical path dan potensi keterlambatan.
+
+### D. Timeline Generator
+
+Generate:
+
+- Campaign Timeline
+- Weekly Schedule
+- Milestones
+- Task Duration
+- Launch Date
+- Review Date
+- Completion Date
+
+### E. Resource Assignment Recommendation
+
+AI memberikan rekomendasi alokasi:
+
+- Marketing Manager
+- Content Creator
+- Designer
+- Performance Marketer
+- Copywriter
+- Analyst
+- External Agency
+
+Gunakan role-based assignment terlebih dahulu apabila data anggota tim belum tersedia.
+
+### F. Campaign Workflow Board
+
+Sediakan:
+
+- Backlog
+- Planned
+- In Progress
+- Review
+- Approved
+- Completed
+- Blocked
+
+### G. Campaign Optimization Agent
+
+Agent mengevaluasi:
+
+- Campaign Performance
+- Budget Variance
+- KPI Achievement
+- Task Completion
+- Creative Performance
+- Conversion Performance
+
+Kemudian mengusulkan optimasi.
+
+### H. Autonomous Recommendation Loop
+
+Implementasikan siklus:
+
+```text
+OBSERVE
+   ↓
+ANALYZE
+   ↓
+IDENTIFY OPPORTUNITY
+   ↓
+GENERATE PLAN
+   ↓
+VALIDATE
+   ↓
+REQUEST APPROVAL
+   ↓
+EXECUTE AUTHORIZED ACTION
+   ↓
+MONITOR
+   ↓
+EVALUATE
+   ↓
+OPTIMIZE
+```
+
+### I. Human Approval Workflow
+
+Setiap tindakan memiliki klasifikasi:
+
+**Level 1 — Advisory**
+
+AI hanya memberikan rekomendasi.
+
+**Level 2 — Drafting**
+
+AI membuat draft campaign, task dan content untuk diperiksa pengguna.
+
+**Level 3 — Approved Execution**
+
+AI dapat menjalankan tindakan yang sudah mendapat persetujuan eksplisit dan memiliki izin integrasi.
+
+**Level 4 — Restricted Actions**
+
+Tindakan seperti perubahan harga, penggunaan budget, pengiriman campaign eksternal dan publikasi harus memerlukan approval yang sesuai.
+
+### J. Agent Activity Log
+
+Catat:
+
+- Agent ID
+- Action Type
+- Trigger
+- Input Context
+- Generated Output
+- Approval Status
+- Execution Status
+- Timestamp
+- Error Details
+
+### K. Autonomous Campaign Dashboard
+
+Tampilkan:
+
+- Campaign Progress
+- Active Tasks
+- Pending Approvals
+- Delayed Activities
+- Resource Utilization
+- AI Recommendations
+- Campaign Performance
+
+## 17.3 ACCEPTANCE CRITERIA
+
+- Campaign dapat diubah menjadi workflow.
+- Task dapat dibuat otomatis.
+- Dependencies dapat dikelola.
+- Timeline dapat dibuat.
+- AI dapat memberikan optimasi.
+- Approval workflow berjalan.
+- Semua aktivitas AI tercatat.
+- Tidak ada external execution tanpa authorization.
+
+---
+
+# PART 4 — CROSS-MODULE INTELLIGENCE INTEGRATION
+
+## 18.1 OBJECTIVE
+
+Seluruh modul Phase 5–7 harus bekerja sebagai satu sistem.
+
+Jangan membuat setiap modul menjadi aplikasi yang berdiri sendiri.
+
+Gunakan shared context dan standardized data contracts.
+
+## 18.2 INTEGRATION MATRIX
+
+| Source Module | Target Module | Integration |
+|---|---|---|
+| Customer Intelligence | Customer War Room | Persona dan segment |
+| Marketing Strategy | Customer War Room | Strategy testing |
+| Campaign Planner | Customer War Room | Message dan offer |
+| Competitive Intelligence | Competitive Simulator | Competitor baseline |
+| Marketing Strategy | Competitive Simulator | Strategic response |
+| Marketing Analytics | What-If Lab | Actual baseline |
+| Budget Planner | What-If Lab | Budget variables |
+| All Frameworks | Dependency Map | Node and relationships |
+| All Intelligence | Decision Room | Decision evidence |
+| Business Foundation | Digital Twin | Business model |
+| Customer Intelligence | Digital Twin | Customer model |
+| Competitive Intelligence | Digital Twin | Competitive model |
+| Marketing Analytics | Digital Twin | Performance calibration |
+| Campaign Planner | Pre-Mortem | Campaign assessment |
+| Market Intelligence | White Space | Market opportunities |
+| Customer Intelligence | White Space | Unmet needs |
+| Competitive Intelligence | White Space | Competitor gaps |
+| Strategy | Stress Testing | Strategic baseline |
+| What-If Lab | Stress Testing | Quantitative scenarios |
+| Budget Planner | Resource Optimizer | Financial constraints |
+| Performance Analytics | Control Tower | Actual performance |
+| Pre-Mortem | Control Tower | Campaign risk |
+| Control Tower | Strategy Autopsy | Performance gaps |
+| Customer Data | Prediction Engine | Historical dataset |
+| Brand Strategy | Brand Simulator | Brand attributes |
+| Customer Feedback | Brand Simulator | Perception evidence |
+| Campaign Planner | Autonomous Planner | Workflow generation |
+| Control Tower | Autonomous Planner | Performance monitoring |
+| Decision Room | Autonomous Planner | Approved decisions |
+
+## 18.3 SHARED CONTEXT ENGINE
+
+Setiap modul harus mendapatkan konteks yang relevan dari project.
+
+Shared Context meliputi:
+
+- Business Profile
+- Business Objectives
+- Product Information
+- Financial Assumptions
+- Market Research
+- Customer Segments
+- Customer Personas
+- Competitor Profiles
+- Marketing Strategy
+- Campaign Data
+- Budget Data
+- Historical Performance
+- Previous Decisions
+- Risk Register
+- Framework Outputs
+
+Implementasikan context retrieval berdasarkan project, module, entity dan permission.
+
+Jangan mengirim seluruh database kepada LLM pada setiap request. Gunakan selective retrieval dan context prioritization.
+
+## 18.4 DATA CLASSIFICATION
+
+Setiap informasi wajib memiliki classification:
+
+| Classification | Description |
+|---|---|
+| Actual | Data aktual |
+| External Research | Data dari sumber eksternal |
+| Historical | Data historis |
+| Assumption | Asumsi pengguna |
+| AI Hypothesis | Hipotesis AI |
+| Simulation | Hasil simulasi |
+| Forecast | Proyeksi |
+| Prediction | Hasil predictive model |
+| Recommendation | Rekomendasi |
+| Approved Decision | Keputusan yang disetujui |
+
+## 18.5 CROSS-MODULE VALIDATION
+
+Sistem harus mendeteksi:
+
+- Customer persona tidak sesuai target segment.
+- Positioning bertentangan dengan pricing.
+- Campaign tidak sesuai value proposition.
+- Budget tidak mencukupi execution plan.
+- KPI tidak relevan dengan objective.
+- Simulation menggunakan baseline yang berbeda.
+- Prediction menggunakan data yang sudah tidak relevan.
+- Autonomous plan bertentangan dengan approved strategy.
+
+Setiap conflict harus memiliki:
+- Conflict Type
+- Related Modules
+- Severity
+- Evidence
+- Recommended Resolution
+
+---
+
+# PART 5 — TECHNICAL IMPLEMENTATION ARCHITECTURE
+
+## 19.1 REPOSITORY AUDIT
+
+Sebelum melakukan implementasi:
+
+1. Inspect seluruh repository.
+2. Identifikasi frontend architecture.
+3. Identifikasi backend architecture.
+4. Identifikasi database provider.
+5. Periksa database schema.
+6. Periksa API endpoints.
+7. Periksa authentication.
+8. Periksa existing AI integration.
+9. Periksa Python analytics engine.
+10. Periksa deployment configuration.
+
+Buat audit report yang menjelaskan:
+
+- Existing Components
+- Reusable Components
+- Missing Components
+- Technical Debt
+- Integration Risks
+- Database Changes
+- Implementation Plan
+
+Jangan langsung membuat file atau folder baru sebelum memahami struktur yang sudah ada.
+
+## 19.2 RECOMMENDED BACKEND STRUCTURE
+
+Sesuaikan dengan struktur repository existing.
+
+```text
+backend/
+│
+├── modules/
+│   ├── customer_war_room/
+│   ├── competitive_simulator/
+│   ├── what_if_lab/
+│   ├── dependency_map/
+│   ├── decision_room/
+│   ├── digital_twin/
+│   ├── campaign_premortem/
+│   ├── white_space/
+│   ├── stress_testing/
+│   ├── resource_optimizer/
+│   ├── control_tower/
+│   ├── strategy_autopsy/
+│   ├── prediction_engine/
+│   ├── brand_simulator/
+│   └── autonomous_planner/
+│
+├── services/
+│   ├── context_service/
+│   ├── simulation_service/
+│   ├── decision_service/
+│   ├── prediction_service/
+│   ├── optimization_service/
+│   ├── agent_service/
+│   └── reporting_service/
+│
+├── ai/
+│   ├── orchestration/
+│   ├── prompts/
+│   ├── schemas/
+│   ├── agents/
+│   ├── validators/
+│   └── evaluation/
+│
+├── analytics/
+│   ├── financial/
+│   ├── simulation/
+│   ├── optimization/
+│   ├── forecasting/
+│   ├── machine_learning/
+│   └── evaluation/
+│
+├── integrations/
+├── workers/
+├── database/
+└── tests/
+```
+
+## 19.3 FRONTEND STRUCTURE
+
+```text
+frontend/
+│
+├── features/
+│   ├── customer-war-room/
+│   ├── competitive-simulator/
+│   ├── what-if-lab/
+│   ├── dependency-map/
+│   ├── decision-room/
+│   ├── digital-twin/
+│   ├── campaign-premortem/
+│   ├── white-space/
+│   ├── stress-testing/
+│   ├── resource-optimizer/
+│   ├── control-tower/
+│   ├── strategy-autopsy/
+│   ├── customer-prediction/
+│   ├── brand-simulator/
+│   └── autonomous-planner/
+│
+├── components/
+├── hooks/
+├── services/
+├── stores/
+├── schemas/
+├── types/
+└── shared/
+```
+
+## 19.4 DATABASE ARCHITECTURE
+
+Gunakan existing PostgreSQL database sebagai Single Source of Truth.
+
+Tambahkan tabel hanya jika belum tersedia.
+
+Suggested entities:
+
+### Phase 5
+
+- synthetic_personas
+- persona_parameters
+- persona_scenarios
+- persona_simulation_results
+- competitor_scenarios
+- competitive_simulation_results
+- marketing_scenarios
+- scenario_variables
+- scenario_results
+- strategy_nodes
+- strategy_edges
+- decision_cases
+- decision_alternatives
+- decision_criteria
+- decision_scores
+- decision_logs
+
+### Phase 6
+
+- digital_twin_models
+- digital_twin_parameters
+- digital_twin_scenarios
+- digital_twin_calibrations
+- campaign_risk_assessments
+- campaign_risk_items
+- market_opportunities
+- opportunity_validations
+- strategy_stress_tests
+- stress_test_results
+- resource_constraints
+- optimization_runs
+- optimization_results
+- control_tower_metrics
+- strategic_alerts
+
+### Phase 7
+
+- strategy_autopsies
+- root_cause_records
+- lessons_learned
+- prediction_datasets
+- prediction_features
+- prediction_models
+- prediction_runs
+- prediction_results
+- model_evaluations
+- brand_perception_scenarios
+- brand_perception_results
+- autonomous_workflows
+- autonomous_tasks
+- task_dependencies
+- agent_runs
+- agent_actions
+- approval_requests
+
+### Global Entities
+
+- ai_generation_logs
+- prompt_versions
+- model_registry
+- context_snapshots
+- simulation_versions
+- audit_logs
+
+Setiap tabel harus memiliki:
+
+- Primary Key
+- Foreign Key
+- Workspace ID
+- Project ID apabila relevan
+- Created At
+- Updated At
+- Ownership
+- Appropriate Indexes
+
+Gunakan JSONB hanya untuk struktur fleksibel. Jangan menyimpan seluruh relational data sebagai satu JSON besar.
+
+## 19.5 API DESIGN
+
+Gunakan REST API atau pola existing yang konsisten.
+
+Contoh endpoint:
+
+```text
+/api/customer-war-room/personas
+/api/customer-war-room/simulations
+/api/competitive-simulator/scenarios
+/api/competitive-simulator/run
+/api/what-if-lab/scenarios
+/api/what-if-lab/calculate
+/api/strategy-dependency/graph
+/api/decision-room/cases
+/api/decision-room/evaluate
+/api/digital-twin/models
+/api/digital-twin/simulations
+/api/campaign-premortem/assess
+/api/white-space/opportunities
+/api/stress-testing/run
+/api/resource-optimizer/optimize
+/api/control-tower/overview
+/api/strategy-autopsy/analyze
+/api/customer-prediction/train
+/api/customer-prediction/predict
+/api/brand-simulator/simulate
+/api/autonomous-planner/workflows
+/api/autonomous-planner/approvals
+```
+
+Semua endpoint harus memiliki:
+
+- Request Validation
+- Authentication
+- Authorization
+- Response Schema
+- Error Handling
+- Pagination jika relevan
+- Audit Logging
+
+Gunakan asynchronous jobs untuk operasi AI dan komputasi yang membutuhkan waktu lama.
+
+## 19.6 AI ORCHESTRATION ENGINE
+
+Bangun central AI orchestration layer.
+
+Komponen:
+
+1. Agent Registry
+2. Prompt Registry
+3. Context Builder
+4. Tool Registry
+5. Output Validator
+6. Retry Controller
+7. Token Usage Monitor
+8. Model Selection
+9. Execution Logs
+10. Human Approval Gateway
+
+Setiap AI agent harus memiliki:
+
+- Agent Name
+- Role
+- Objective
+- System Prompt
+- Input Schema
+- Output Schema
+- Allowed Tools
+- Permissions
+- Model Configuration
+- Evaluation Criteria
+
+Jangan membuat agent yang dapat mengakses semua tools tanpa pembatasan.
+
+## 19.7 PYTHON ANALYTICS ENGINE
+
+Gunakan Python untuk seluruh perhitungan kuantitatif.
+
+Pisahkan:
+
+- Deterministic Calculation
+- Statistical Analysis
+- Simulation
+- Optimization
+- Predictive Modeling
+- Model Evaluation
+
+LLM tidak boleh menjadi sumber utama perhitungan numerik yang seharusnya dilakukan oleh engine.
+
+## 19.8 ASYNCHRONOUS PROCESSING
+
+Gunakan background job untuk:
+
+- AI Generation
+- Multi-Persona Simulation
+- Monte Carlo Simulation
+- Predictive Model Training
+- Scenario Optimization
+- Digital Twin Calibration
+- Report Generation
+
+Implementasikan:
+
+- Job Status
+- Progress Tracking
+- Retry Policy
+- Timeout
+- Idempotency
+- Failure Logging
+- Cancellation apabila memungkinkan
+
+Frontend harus dapat menampilkan status proses tanpa harus mempertahankan request HTTP yang panjang.
+
+---
+
+# PART 6 — UX/UI & VISUAL EXPERIENCE REQUIREMENTS
+
+## 20.1 DESIGN PRINCIPLE
+
+MarketingOS harus memiliki tampilan enterprise-grade yang profesional, modern dan berorientasi pada analytical decision-making.
+
+Gunakan desain yang konsisten dengan modul sebelumnya.
+
+Design direction:
+
+- Enterprise SaaS
+- Strategic Intelligence Dashboard
+- Bloomberg-Inspired Information Density
+- Modern Financial Analytics UI
+- Clear Data Hierarchy
+- Interactive Visualization
+- Minimal Decorative Elements
+
+## 20.2 DESIGN SYSTEM
+
+Primary Background: #0F1A2C
+
+Secondary Background: #172A45
+
+Surface: #1B2B42
+
+Accent: Electric Blue
+
+Typography: Inter atau DM Sans
+
+Gunakan:
+
+- Consistent Spacing
+- Reusable Components
+- Consistent Border Radius
+- Clear Typography Hierarchy
+- Consistent Chart Styles
+- Accessible Contrast
+- Meaningful Empty States
+
+## 20.3 REQUIRED UX PATTERNS
+
+Setiap modul wajib memiliki:
+
+1. Module Overview
+2. Context Summary
+3. Input Configuration
+4. Analysis Workspace
+5. Result Dashboard
+6. AI Insight Panel
+7. Scenario Comparison
+8. History
+9. Export
+10. Related Framework Navigation
+
+## 20.4 INTERACTIVE COMPONENTS
+
+Gunakan visualisasi yang relevan:
+
+- Recharts untuk charts.
+- React Flow untuk dependency graph.
+- Interactive Tables untuk comparison.
+- Sliders untuk variable adjustment.
+- Scenario Cards untuk scenario selection.
+- Heatmaps untuk risk assessment.
+- Timeline untuk campaign workflow.
+- Radar Charts untuk multi-dimensional scoring.
+
+Jangan memaksakan satu jenis visualisasi untuk seluruh modul.
+
+## 20.5 RESPONSIVE REQUIREMENTS
+
+Desktop:
+- Full analytical workspace.
+- Multi-column layout.
+- Advanced charts.
+- Detailed comparison tables.
+
+Tablet:
+- Adaptive layout.
+- Simplified graph.
+- Responsive tables.
+
+Mobile:
+- Single-column layout.
+- Scrollable data tables.
+- Collapsible filters.
+- Compact charts.
+- Touch-friendly controls.
+
+Pastikan tidak ada overflow, overlapping, clipping atau unreadable text.
+
+---
+
+# PART 7 — TESTING & QUALITY ASSURANCE
+
+## 21.1 UNIT TESTING
+
+Uji:
+
+- Financial Calculations
+- Scenario Formulas
+- Weighted Scoring
+- Risk Scoring
+- Optimization Constraints
+- Prediction Metrics
+- Data Validation
+- Permission Rules
+
+## 21.2 INTEGRATION TESTING
+
+Uji:
+
+- Customer Intelligence → Customer War Room
+- Competitive Intelligence → Competitive Simulator
+- Budget Planner → What-If Lab
+- Frameworks → Dependency Map
+- Strategy → Decision Room
+- Business Data → Digital Twin
+- Campaign Planner → Pre-Mortem
+- Performance Analytics → Control Tower
+- Customer Data → Prediction Engine
+- Strategy → Autonomous Planner
+
+## 21.3 AI TESTING
+
+Evaluasi:
+
+- Context Accuracy
+- Output Completeness
+- Instruction Compliance
+- Hallucination
+- Evidence Quality
+- Recommendation Relevance
+- Structured Output Validity
+- Response Consistency
+
+## 21.4 PREDICTIVE MODEL TESTING
+
+Evaluasi:
+
+- Data Leakage
+- Temporal Validation
+- Model Generalization
+- Class Imbalance
+- Calibration
+- Model Drift
+- Feature Drift
+- Prediction Stability
+
+## 21.5 SECURITY TESTING
+
+Uji:
+
+- Authentication
+- Authorization
+- Workspace Isolation
+- API Security
+- Input Validation
+- File Upload Security
+- Secret Management
+- Audit Logs
+- Rate Limiting
+
+## 21.6 UX TESTING
+
+Pastikan:
+
+- Tidak ada broken navigation.
+- Tidak ada non-functional buttons.
+- Tidak ada placeholder production UI.
+- Tidak ada missing loading states.
+- Tidak ada missing error states.
+- Tidak ada horizontal overflow yang tidak disengaja.
+- Seluruh chart memiliki readable labels.
+- Seluruh modal dapat ditutup.
+- Seluruh data dapat disimpan.
+
+---
+
+# PART 8 — PHASE IMPLEMENTATION ROADMAP
+
+Implementasikan secara bertahap dalam urutan berikut.
+
+## PHASE 5A — SHARED SIMULATION FOUNDATION
+
+Implementasikan:
+
+- Shared Context Integration
+- Simulation Data Schema
+- Scenario Management
+- Simulation Versioning
+- Simulation History
+- Python Calculation Service
+- AI Scenario Interpretation
+
+Acceptance:
+Semua modul simulasi memiliki fondasi data dan execution pipeline yang sama.
+
+## PHASE 5B — CUSTOMER & COMPETITIVE WAR ROOM
+
+Implementasikan:
+
+- M13 AI Customer War Room
+- M14 Competitive Strategy Simulator
+
+Acceptance:
+Pengguna dapat menguji respons persona dan skenario kompetitor.
+
+## PHASE 5C — QUANTITATIVE SIMULATION & DECISION
+
+Implementasikan:
+
+- M15 What-If Marketing Lab
+- M16 Strategy Dependency Map
+- M17 AI Strategic Decision Room
+
+Acceptance:
+Pengguna dapat menghitung dampak perubahan variabel, melihat dependency dan membandingkan alternatif strategi.
+
+## PHASE 6A — DIGITAL TWIN FOUNDATION
+
+Implementasikan:
+
+- M18 Marketing Digital Twin
+- Business Model Representation
+- Baseline Management
+- Parameter Engine
+- Calibration
+
+Acceptance:
+Digital Twin dapat merepresentasikan kondisi bisnis dan menguji skenario.
+
+## PHASE 6B — STRATEGIC RISK & OPPORTUNITY
+
+Implementasikan:
+
+- M19 Campaign Pre-Mortem
+- M20 Market White Space Detector
+- M21 Strategy Stress Testing
+
+Acceptance:
+Pengguna dapat mengidentifikasi risiko, menemukan peluang dan menguji ketahanan strategi.
+
+## PHASE 6C — OPTIMIZATION & MONITORING
+
+Implementasikan:
+
+- M22 Marketing Resource Optimizer
+- M23 Marketing Strategy Control Tower
+
+Acceptance:
+Pengguna dapat mengoptimalkan sumber daya dan memantau strategi.
+
+## PHASE 7A — STRATEGIC LEARNING
+
+Implementasikan:
+
+- M24 Marketing Strategy Autopsy
+- Root Cause Analysis
+- Lessons Learned
+- Recovery Strategy
+
+Acceptance:
+Sistem dapat mengevaluasi strategi menggunakan actual performance.
+
+## PHASE 7B — PREDICTIVE INTELLIGENCE
+
+Implementasikan:
+
+- M25 Customer Behavior Prediction Engine
+- Dataset Management
+- Feature Engineering
+- Model Training
+- Evaluation
+- Prediction Monitoring
+
+Acceptance:
+Model dapat menghasilkan prediksi berdasarkan data historis tervalidasi.
+
+## PHASE 7C — BRAND INTELLIGENCE
+
+Implementasikan:
+
+- M26 Brand Perception Simulator
+- Brand Attribute Analysis
+- Perception Scenario
+- Sentiment Analysis
+
+Acceptance:
+Pengguna dapat mengevaluasi alternatif brand positioning berdasarkan evidence.
+
+## PHASE 7D — AGENTIC CAMPAIGN AUTOMATION
+
+Implementasikan:
+
+- M27 Autonomous Campaign Planner
+- Workflow Generation
+- Task Management
+- Dependency Management
+- Approval Workflow
+- Agent Activity Logs
+
+Acceptance:
+AI dapat mengubah strategi menjadi workflow yang dapat ditinjau dan disetujui pengguna.
+
+## PHASE 7E — FINAL INTEGRATION & HARDENING
+
+Implementasikan:
+
+- Cross-Module Integration
+- Security Validation
+- Performance Optimization
+- Regression Testing
+- Production Deployment
+- Backup and Recovery
+- Monitoring
+
+Acceptance:
+Seluruh Phase 5–7 berfungsi sebagai satu ekosistem terintegrasi.
+
+---
+
+# PART 9 — DEFINITION OF DONE
+
+Setiap modul hanya dapat dinyatakan selesai apabila seluruh kriteria berikut terpenuhi.
+
+## Functional Completion
+
+- Frontend selesai.
+- Backend berfungsi.
+- Database terintegrasi.
+- CRUD berjalan.
+- AI berjalan apabila dibutuhkan.
+- Calculation engine berjalan.
+- Data dapat disimpan.
+- Data dapat dibuka kembali.
+
+## Integration Completion
+
+- Shared context berjalan.
+- Module dependencies berfungsi.
+- API contracts tervalidasi.
+- Data ownership benar.
+- Tidak terdapat duplicate source of truth.
+
+## Quality Completion
+
+- Unit tests lulus.
+- Integration tests lulus.
+- Security checks lulus.
+- Error handling tersedia.
+- Loading states tersedia.
+- Responsive layout tervalidasi.
+
+## Production Completion
+
+- Environment variables dikonfigurasi.
+- Production database terhubung.
+- Persistent storage aktif.
+- Background workers aktif.
+- Logging aktif.
+- Backup tersedia.
+- Recovery telah diuji.
+
+## Documentation Completion
+
+Setiap modul memiliki:
+
+- Feature Documentation
+- Technical Documentation
+- Database Documentation
+- API Documentation
+- Testing Documentation
+- Known Limitations
+- User Guide
+
+---
+
+# PART 10 — FINAL EXECUTION DIRECTIVE
+
+## 22.1 EXECUTION PRIORITY
+
+Jangan mengimplementasikan seluruh fitur sekaligus dalam satu perubahan besar.
+
+Lakukan pengembangan berdasarkan dependency dan kesiapan data.
+
+Prioritas pertama adalah simulation foundation dan shared context.
+
+Prioritas kedua adalah quantitative engine dan decision intelligence.
+
+Prioritas ketiga adalah digital twin, risk analysis dan optimization.
+
+Prioritas keempat adalah predictive models dan agentic workflow.
+
+Prioritas terakhir adalah integrasi, quality assurance dan production hardening.
+
+## 22.2 REQUIRED WORKING METHOD
+
+Untuk setiap subphase:
+
+1. Audit existing implementation.
+2. Identifikasi fitur yang sudah tersedia.
+3. Identifikasi kekurangan.
+4. Buat implementation plan.
+5. Validasi database schema.
+6. Implementasikan backend.
+7. Implementasikan frontend.
+8. Integrasikan AI dan analytical engine.
+9. Jalankan testing.
+10. Perbaiki seluruh critical issues.
+11. Perbarui implementation checklist.
+12. Dokumentasikan hasil.
+
+Jangan lanjut ke subphase berikutnya apabila fondasi subphase sebelumnya masih mengalami critical failure.
+
+## 22.3 REQUIRED DEVELOPMENT REPORT
+
+Setelah setiap subphase, berikan laporan:
+
+### Implementation Summary
+Fitur yang berhasil dibuat.
+
+### Architecture Changes
+Perubahan arsitektur yang dilakukan.
+
+### Database Changes
+Tabel, relasi dan migrasi yang ditambahkan.
+
+### Backend Implementation
+API dan service yang tersedia.
+
+### Frontend Implementation
+Halaman dan komponen yang dibuat.
+
+### AI Integration
+Agent, prompt, model dan output schema.
+
+### Analytics Implementation
+Formula dan analytical method.
+
+### Testing Results
+Hasil unit, integration dan regression testing.
+
+### Outstanding Issues
+Masalah yang masih harus diperbaiki.
+
+### Acceptance Checklist
+Status setiap acceptance criteria.
+
+### Next Development Step
+Tahapan berikutnya yang direkomendasikan.
+
+## 22.4 FINAL PRODUCT REQUIREMENT
+
+Hasil akhir Phase 5–7 harus menjadikan MarketingOS sebagai integrated AI-powered Marketing Intelligence System dengan kemampuan:
+
+1. Simulating customer responses.
+2. Evaluating competitor scenarios.
+3. Running quantitative marketing simulations.
+4. Visualizing strategy dependencies.
+5. Comparing strategic alternatives.
+6. Building business digital twins.
+7. Detecting campaign failure risks.
+8. Discovering market opportunities.
+9. Stress testing marketing strategies.
+10. Optimizing marketing resources.
+11. Monitoring strategic performance.
+12. Performing marketing strategy post-mortem.
+13. Predicting customer behavior.
+14. Simulating brand perception scenarios.
+15. Automating campaign planning through controlled AI agents.
+
+**Ultimate Objective**
+
+MarketingOS must evolve from a marketing framework generator into an integrated intelligence platform that understands business context, evaluates strategic alternatives, simulates potential outcomes, identifies risks, predicts customer behavior and helps businesses execute better marketing decisions.
+
+Build a system where every insight is connected to evidence, every simulation is reproducible, every prediction is validated, every recommendation is explainable and every consequential action remains under appropriate human control.
+
+**Do not prioritize feature quantity over analytical depth, data integrity and decision usefulness.**
